@@ -1,0 +1,84 @@
+{
+  "created_utc": "2026-11-29T19:08:57.599955+00:00",
+  "seed": 42,
+  "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+  "protocol": "supplied CSV test split; stratified beat-level validation; patient independence unverified",
+  "architecture": "se_resnet1d",
+  "architecture_version": 1,
+  "model_config": {
+    "dropout": 0.1,
+    "base_channels": 32,
+    "pool_bins": 4
+  },
+  "split_from": "/Users/saif/projects/PROJECT_ARRHYTHMIA_CLASSIFICATION/models/csv",
+  "test_evaluated": false,
+  "evaluation_requested": "validation_only",
+  "status": "complete",
+  "train_count": 70043,
+  "validation_count": 17511,
+  "test_count": 21892,
+  "train_class_counts": [
+    57977,
+    1778,
+    4630,
+    513,
+    5145
+  ],
+  "validation_class_counts": [
+    14494,
+    445,
+    1158,
+    128,
+    1286
+  ],
+  "test_class_counts": [
+    18118,
+    556,
+    1448,
+    162,
+    1608
+  ],
+  "class_weights": [
+    0.49155203425853494,
+    2.8069293976549488,
+    1.7394296624916856,
+    5.2256303424212405,
+    1.6500787742187668
+  ],
+  "class_codes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "input_length": 187,
+  "preprocessing": "187 normalized samples per beat; no label column in model input",
+  "device": "mps",
+  "epochs_requested": 50,
+  "patience": 15,
+  "batch_size": 256,
+  "threads": 1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "class_weight_power": 0.5,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine",
+  "minimum_learning_rate": 1e-05,
+  "gradient_clip": 5.0,
+  "versions": {
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1"
+  },
+  "parameter_count": 214433,
+  "best_epoch": 50,
+  "best_validation_macro_f1": 0.9412701244451972,
+  "epochs_completed": 50,
+  "elapsed_seconds": 467.7712603749969,
+  "validation_accuracy": 0.9889783564616527,
+  "validation_macro_precision": 0.9495518994932622,
+  "validation_macro_recall": 0.933575972124354,
+  "validation_s_f1": 0.8834498834498834,
+  "validation_f_f1": 0.8650793650793651
+}

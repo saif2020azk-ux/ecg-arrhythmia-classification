@@ -1,0 +1,16 @@
+{
+  "selected_utc": "2026-11-29T18:54:47.227894+00:00",
+  "checkpoint": "models/deep/resnet1d_tuned_mps_seed42/resnet1d.pt",
+  "checkpoint_sha256": "8ffe952adc3f799dbaffbc62a8cdbe8f405538cb585e0bf92c1d8c84e03af6eb",
+  "selected_epoch": 33,
+  "selection": "Highest candidate validation macro F1; both validation accuracy and macro F1 exceed original ResNet. Frozen before candidate test inference.",
+  "original_validation": {
+    "accuracy": 0.9483181999885786,
+    "macro_f1": 0.8248948647545322
+  },
+  "selected_validation": {
+    "accuracy": 0.983952943863857,
+    "macro_f1": 0.9184285137757341
+  },
+  "test_used_for_selection": false
+}

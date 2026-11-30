@@ -1,0 +1,10 @@
+{
+  "desktop": true,
+  "demo_prediction": true,
+  "waveform_hover": "Sample 76 \u00b7 0.0744",
+  "grid_toggle": true,
+  "probability_bars_match": true,
+  "csv_prediction": "S",
+  "mobile_horizontal_overflow": false,
+  "javascript_exceptions": []
+}

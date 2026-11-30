@@ -3,6 +3,7 @@
 
 # Dataset (too large for GitHub - download separately)
 ECG_Signals_Dataset/
+/ECG_Signals_Dataset.zip
 *.csv
 
 # Generated files
@@ -17,3 +18,14 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Small, intentional demo inputs and the deployed model are versioned.
+!/testing samples/*.csv
+!/testing samples/teacher demo/*.csv
+!/reports/image_import/external_images/**/extracted_beats.csv
+/models/*
+!/models/
+!/models/deep/
+/models/deep/*
+!/models/deep/se_resnet1d_calibrated_seed42/
+!/models/deep/se_resnet1d_calibrated_seed42/**

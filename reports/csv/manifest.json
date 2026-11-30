@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-10-26T17:30:56.929800+00:00",
+  "seed": 42,
+  "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+  "protocol": "supplied CSV test split; stratified beat-level validation; patient independence unverified",
+  "train_count": 70043,
+  "validation_count": 17511,
+  "test_count": 21892,
+  "train_class_counts": [
+    57977,
+    1778,
+    4630,
+    513,
+    5145
+  ],
+  "validation_class_counts": [
+    14494,
+    445,
+    1158,
+    128,
+    1286
+  ],
+  "test_class_counts": [
+    18118,
+    556,
+    1448,
+    162,
+    1608
+  ],
+  "class_weights": [
+    0.2416234023837039,
+    7.878852643419573,
+    3.0256155507559397,
+    27.307212475633527,
+    2.722759961127308
+  ],
+  "class_codes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "input_length": 187,
+  "preprocessing": "187 normalized samples per beat; no label column in model input",
+  "device": "cpu",
+  "epochs_requested": 20,
+  "patience": 6,
+  "batch_size": 256,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "versions": {
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "best_epoch": 14,
+  "best_validation_macro_f1": 0.831713150828304,
+  "epochs_completed": 20,
+  "elapsed_seconds": 644.078400791972
+}

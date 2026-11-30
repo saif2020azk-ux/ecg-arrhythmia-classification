@@ -1,0 +1,37 @@
+MILESTONE 4 — CURRENT SUBMISSION
+
+Upload these two primary files to LMS:
+  ECG_Milestone4_Report.pdf — 4 pages; IEEE conference-style A4, two columns
+  ECG_Milestone4_Presentation.pptx — 10 editable slides; compatible with PowerPoint/Keynote
+
+Also supplied:
+  ECG_Milestone4_Report.docx — editable paper
+  ECG_Milestone4_Presentation.pdf — presentation backup for Mac Preview
+  PRESENTATION_NOTES.txt — speaking notes and live demonstration
+  evidence.json — exact model and metric provenance
+
+Author: Mohd Saif Khan / S24CSEU0337
+Email: S24CSEU0337@bennett.edu.in
+Active checkpoint: models/deep/se_resnet1d_calibrated_seed42/se_resnet1d.pt
+SHA-256: 588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20
+
+Prepared-signal benchmark: 98.79% accuracy; macro F1 0.9312.
+These are not real-image accuracy figures. Examples 07–10 are source-image
+crops with documented preparation; see testing samples/teacher demo/EXTERNAL_IMAGES.md.
+Source recording diagnoses are not beat-level five-class annotations.
+
+The report follows IEEE conference-style A4 two-column formatting with Times
+New Roman text, numbered sections, captions and bracketed references. The
+teacher's exact DOCX file was not available; only template screenshots were
+provided. Slides use a readable 16:9 academic layout and cite the report;
+IEEE conference paper formatting is not a separate universal slide standard.
+
+Run from the project folder:
+  .venv/bin/python -m streamlit run app.py
+  http://localhost:8501
+
+Rebuild documents with source/build_submission.py in an environment containing
+the project dependencies plus source/requirements-docs.txt. Document tools
+are separate from application dependencies. From the project root:
+  .venv/bin/python -m pip install -r submission/Milestone_4/source/requirements-docs.txt
+  .venv/bin/python -B submission/Milestone_4/source/build_submission.py

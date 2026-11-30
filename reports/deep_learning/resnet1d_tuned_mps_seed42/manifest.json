@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-11-29T18:51:47.769853+00:00",
+  "seed": 42,
+  "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+  "protocol": "supplied CSV test split; stratified beat-level validation; patient independence unverified",
+  "architecture": "resnet1d",
+  "architecture_version": 1,
+  "model_config": {
+    "dropout": 0.1
+  },
+  "split_from": "/Users/saif/projects/PROJECT_ARRHYTHMIA_CLASSIFICATION/models/csv",
+  "test_evaluated": false,
+  "evaluation_requested": "validation_only",
+  "status": "complete",
+  "train_count": 70043,
+  "validation_count": 17511,
+  "test_count": 21892,
+  "train_class_counts": [
+    57977,
+    1778,
+    4630,
+    513,
+    5145
+  ],
+  "validation_class_counts": [
+    14494,
+    445,
+    1158,
+    128,
+    1286
+  ],
+  "test_class_counts": [
+    18118,
+    556,
+    1448,
+    162,
+    1608
+  ],
+  "class_weights": [
+    0.49155203425853494,
+    2.8069293976549488,
+    1.7394296624916856,
+    5.2256303424212405,
+    1.6500787742187668
+  ],
+  "class_codes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "input_length": 187,
+  "preprocessing": "187 normalized samples per beat; no label column in model input",
+  "device": "mps",
+  "epochs_requested": 40,
+  "patience": 12,
+  "batch_size": 256,
+  "threads": 1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "class_weight_power": 0.5,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine",
+  "minimum_learning_rate": 1e-05,
+  "gradient_clip": 5.0,
+  "versions": {
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1"
+  },
+  "parameter_count": 44629,
+  "best_epoch": 33,
+  "best_validation_macro_f1": 0.9184285137757341,
+  "epochs_completed": 40,
+  "elapsed_seconds": 103.87895454100362,
+  "validation_accuracy": 0.983952943863857
+}

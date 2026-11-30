@@ -1,0 +1,14 @@
+CONTROLLED RESNET TRAINING EXPERIMENT
+
+Same compact ResNet architecture and exact original CNN train/validation split.
+Selection: validation macro F1. No test predictions or test tuning.
+Changes from initial ResNet: square-root inverse-frequency loss weights, AdamW,
+weight decay 1e-4, cosine learning-rate schedule, dropout0.1, clipping5,
+maximum40epochs and patience12. This is a combined configuration comparison,
+not an isolated ablation attributing gains to one change.
+
+Device: Apple MPS, available only outside the execution sandbox on this Mac.
+Original four-epoch CPU attempt is preserved separately and marked interrupted.
+
+Exact command:
+.venv/bin/python -B 02_train_cnn.py --architecture resnet1d --split-from models/csv --output models/deep/resnet1d_tuned_mps_seed42 --epochs 40 --patience 12 --device mps --validation-only --threads 1 --batch-size 256 --class-weight-power 0.5 --optimizer adamw --weight-decay 0.0001 --scheduler cosine --minimum-learning-rate 0.00001 --dropout 0.1 --gradient-clip 5

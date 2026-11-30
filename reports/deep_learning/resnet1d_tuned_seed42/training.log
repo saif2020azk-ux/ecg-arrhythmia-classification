@@ -1,0 +1,6 @@
+Architecture: resnet1d; parameters: 44,629; device: cpu; protocol: supplied CSV test split; stratified beat-level validation; patient independence unverified
+Selection: validation macro F1. Test evaluation: deferred
+Epoch 01: loss=0.5332, val macro F1=0.7736, val accuracy=0.9516, lr=0.001000
+Epoch 02: loss=0.2749, val macro F1=0.7657, val accuracy=0.9186, lr=0.000998
+Epoch 03: loss=0.2378, val macro F1=0.8594, val accuracy=0.9653, lr=0.000994
+Epoch 04: loss=0.2129, val macro F1=0.8558, val accuracy=0.9648, lr=0.000986

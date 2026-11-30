@@ -1,0 +1,32 @@
+CONTROLLED RESNET TRAINING EXPERIMENT
+
+Output: models/deep/resnet1d_tuned_seed42/
+Run started: 29 November 2026
+
+Objective: improve both validation accuracy and five-class validation macro F1
+over the initial ResNet (94.8318%, 0.824895). Model selection uses validation
+macro F1 only. Performance improvements are measured after training, not assumed.
+
+The architecture is unchanged: compact 1D ResNet with 44,629 parameters.
+The same dataset hash and exact saved training/validation indices are reused.
+No test predictions or test metric calculation are requested. Patient independence
+remains unverified because the prepared CSV archive contains no patient IDs.
+
+Controlled changes from the original ResNet experiment:
+- Square-root inverse-frequency training class weights (power 0.5 instead of 1).
+- AdamW, weight decay 0.0001, instead of Adam without weight decay.
+- Cosine learning-rate decay from 0.001 toward 0.00001 over 40 epochs.
+- Head dropout 0.1 instead of 0.3.
+- Gradient norm clipping at 5.
+- Maximum 40 epochs, early-stopping patience 12; seed remains 42.
+- CPU with one thread and batch size 256. A local throughput check found one
+  thread slightly faster than two/four for this small convolutional network.
+
+This changes several training settings together. It is a tuned configuration
+comparison, not an isolated ablation attributing any gain to a single setting.
+
+Exact command from the repository root:
+.venv/bin/python -B 02_train_cnn.py --architecture resnet1d --split-from models/csv --output models/deep/resnet1d_tuned_seed42 --epochs 40 --patience 12 --device cpu --validation-only --threads 1 --batch-size 256 --class-weight-power 0.5 --optimizer adamw --weight-decay 0.0001 --scheduler cosine --minimum-learning-rate 0.00001 --dropout 0.1 --gradient-clip 5
+
+The run log is training.log. Completed metrics and selected-epoch information
+must be read from the final manifest and validation metrics, not from this plan.

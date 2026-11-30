@@ -1,0 +1,115 @@
+{
+  "source_dataset": "Eye Tracking Dataset for the 12-Lead Electrocardiogram Interpretation of Medical Practitioners and Students",
+  "version": "1.0.0",
+  "doi": "10.13026/gsr5-8b11",
+  "source_page": "https://physionet.org/content/eye-tracking-ecg/1.0.0/",
+  "authors": [
+    "Mohammed Tahri Sqalli",
+    "Dena Al-Thani",
+    "Mohamed Elshazly",
+    "Mohammed Al-Hijji"
+  ],
+  "licence": "Open Data Commons Open Database License 1.0",
+  "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "preparation": {
+    "white_balance": "99th percentile per RGB channel",
+    "contrast_factor": 1.7,
+    "geometry": "Native-resolution crop only; no trace redrawing or axis warping",
+    "selection": "Source description and extraction feasibility; no target-prediction agreement selection"
+  },
+  "examples": [
+    {
+      "number": 7,
+      "original_filename": "Normal_Sinus_Rhythm.jpg",
+      "source_title": "Normal_Sinus_Rhythm.jpg",
+      "source_condition": "Normal sinus rhythm",
+      "selected_lead": "II",
+      "download_url": "https://physionet.org/files/eye-tracking-ecg/1.0.0/ECGs/ECG_Images/Normal_Sinus_Rhythm.jpg",
+      "original_sha256": "ac54fb3163008af76eb7f66954968eb7536e226953dae0a3113ec143e30712df",
+      "original_size": [
+        1481,
+        822
+      ],
+      "crop_xyxy": [
+        75,
+        548,
+        1410,
+        643
+      ],
+      "paper_speed_mm_s": 25,
+      "paper_speed_evidence": "25 mm/s printed in original footer",
+      "reference_beat_labels": null
+    },
+    {
+      "number": 8,
+      "original_filename": "Left_Bundle_Branch_Block.jpg",
+      "source_title": "Left_Bundle_Branch_Block.jpg",
+      "source_condition": "Left bundle branch block",
+      "selected_lead": "V5",
+      "download_url": "https://physionet.org/files/eye-tracking-ecg/1.0.0/ECGs/ECG_Images/Left_Bundle_Branch_Block.jpg",
+      "original_sha256": "bc443a550138a9521642abf06f4a36d0477be0d4f4c4ad120fad5e09bd486b0d",
+      "original_size": [
+        1480,
+        883
+      ],
+      "crop_xyxy": [
+        75,
+        723,
+        1410,
+        825
+      ],
+      "paper_speed_mm_s": 25,
+      "paper_speed_evidence": "25 mm/s printed in original footer",
+      "reference_beat_labels": null
+    },
+    {
+      "number": 9,
+      "original_filename": "Atrial_Flutter.jpg",
+      "source_title": "Atrial_Flutter.jpg",
+      "source_condition": "Atrial flutter",
+      "selected_lead": "II",
+      "download_url": "https://physionet.org/files/eye-tracking-ecg/1.0.0/ECGs/ECG_Images/Atrial_Flutter.jpg",
+      "original_sha256": "fbadf1e6fbe77e6b8de48b1703523ba2a28a2742df15ea03503fdbbf0d3bc06d",
+      "original_size": [
+        1482,
+        810
+      ],
+      "crop_xyxy": [
+        75,
+        530,
+        1410,
+        620
+      ],
+      "paper_speed_mm_s": 25,
+      "paper_speed_evidence": "25 mm/s printed in original footer",
+      "reference_beat_labels": null
+    },
+    {
+      "number": 10,
+      "original_filename": "Ventricular_Paced_Rhythm.jpg",
+      "source_title": "Ventricular_Paced_Rhythm.jpg",
+      "source_condition": "Ventricular paced rhythm",
+      "selected_lead": "aVL",
+      "download_url": "https://physionet.org/files/eye-tracking-ecg/1.0.0/ECGs/ECG_Images/Ventricular_Paced_Rhythm.jpg",
+      "original_sha256": "1c6ebf191652203ef303b367a5cd191b225c1d9cf2295d1b9bdd7b7c26f77a06",
+      "original_size": [
+        1656,
+        922
+      ],
+      "crop_xyxy": [
+        438,
+        158,
+        794,
+        274
+      ],
+      "paper_speed_mm_s": 25,
+      "paper_speed_evidence": "25 mm/s printed in original footer",
+      "reference_beat_labels": null
+    }
+  ],
+  "licence_file": {
+    "original_filename": "PHYSIONET_LICENSE.txt",
+    "download_url": "https://physionet.org/files/eye-tracking-ecg/1.0.0/LICENSE.txt",
+    "original_sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017"
+  }
+}

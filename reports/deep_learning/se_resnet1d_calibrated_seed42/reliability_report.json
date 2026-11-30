@@ -1,0 +1,18 @@
+{
+  "checkpoint_sha256": "588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20",
+  "temperature": 2.8540542887787326,
+  "test_before": {
+    "nll": 0.09978985340177168,
+    "brier": 0.02158820884028307,
+    "ece_15_bins": 0.009468375135154647,
+    "accuracy": 0.9878951215055728
+  },
+  "test_after": {
+    "nll": 0.04789508046915546,
+    "brier": 0.019911825877030987,
+    "ece_15_bins": 0.0015649844415941703,
+    "accuracy": 0.9878951215055728
+  },
+  "temperature_fitted_on_test": false,
+  "scope": "Already-inspected prepared CSV benchmark; no real-photo calibration claim."
+}

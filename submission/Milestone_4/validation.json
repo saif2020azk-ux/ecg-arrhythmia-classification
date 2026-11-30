@@ -1,0 +1,18 @@
+{
+  "report_pages": 4,
+  "report_tables": 4,
+  "report_figures": 3,
+  "editable_slides": 10,
+  "tests_passed": 81,
+  "external_images": 4,
+  "extracted_beats": 34,
+  "review_flags": 10,
+  "source_and_evidence_consistency": "passed",
+  "archive_integrity": "passed",
+  "artifact_sha256": {
+    "ECG_Milestone4_Report.pdf": "054f2c1a703679cad6a7ebe934c94c6c85552b58c963f65aef72697333f4e4c2",
+    "ECG_Milestone4_Report.docx": "8930ba8b477f7fdba7608b4b38f91f55b3a362b44662f3b7c704b07e70b67111",
+    "ECG_Milestone4_Presentation.pptx": "97fb3bad0048a12e323f03f5de41673681f03e5ac091e9a609ce587ce14c583c",
+    "ECG_Milestone4_Presentation.pdf": "bc198cc1a34b8c9e0b7cb56e9155c4890ab057e1f40267eec5ec028a13abad8f"
+  }
+}

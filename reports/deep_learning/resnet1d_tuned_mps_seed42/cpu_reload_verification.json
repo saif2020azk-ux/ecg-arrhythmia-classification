@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "8ffe952adc3f799dbaffbc62a8cdbe8f405538cb585e0bf92c1d8c84e03af6eb",
+  "architecture": "resnet1d",
+  "model_config": {
+    "dropout": 0.1
+  },
+  "epoch": 33,
+  "saved_validation_accuracy": 0.983952943863857,
+  "saved_validation_macro_f1": 0.9184285137757341,
+  "cpu_validation_accuracy": 0.983952943863857,
+  "cpu_validation_macro_f1": 0.9184285137757341,
+  "cpu_mps_probability_max_absolute_difference": 5.632638931274414e-06,
+  "cpu_mps_probability_mean_absolute_difference": 1.6634109201163483e-08,
+  "cpu_mps_argmax_disagreements": 0,
+  "validation_count": 17511,
+  "cpu_reload_seconds": 9.40637379099644,
+  "same_baseline_split": true,
+  "test_predictions_performed": false
+}

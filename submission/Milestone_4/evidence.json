@@ -1,0 +1,974 @@
+{
+  "author": {
+    "name": "Mohd Saif Khan",
+    "enrollment": "S24CSEU0337",
+    "department": "Department of Computer Science Engineering and Technology",
+    "university": "Bennett University",
+    "email": "S24CSEU0337@bennett.edu.in"
+  },
+  "manifest": {
+    "created_utc": "2026-11-29T19:08:57.599955+00:00",
+    "seed": 42,
+    "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+    "protocol": "supplied CSV test split; stratified beat-level validation; patient independence unverified",
+    "architecture": "se_resnet1d",
+    "architecture_version": 1,
+    "model_config": {
+      "dropout": 0.1,
+      "base_channels": 32,
+      "pool_bins": 4
+    },
+    "split_from": "/Users/saif/projects/PROJECT_ARRHYTHMIA_CLASSIFICATION/models/csv",
+    "test_evaluated": false,
+    "evaluation_requested": "validation_only",
+    "status": "complete",
+    "train_count": 70043,
+    "validation_count": 17511,
+    "test_count": 21892,
+    "train_class_counts": [
+      57977,
+      1778,
+      4630,
+      513,
+      5145
+    ],
+    "validation_class_counts": [
+      14494,
+      445,
+      1158,
+      128,
+      1286
+    ],
+    "test_class_counts": [
+      18118,
+      556,
+      1448,
+      162,
+      1608
+    ],
+    "class_weights": [
+      0.49155203425853494,
+      2.8069293976549488,
+      1.7394296624916856,
+      5.2256303424212405,
+      1.6500787742187668
+    ],
+    "class_codes": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "input_length": 187,
+    "preprocessing": "187 normalized samples per beat; no label column in model input",
+    "device": "mps",
+    "epochs_requested": 50,
+    "patience": 15,
+    "batch_size": 256,
+    "threads": 1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "class_weight_power": 0.5,
+    "weight_decay": 0.0001,
+    "scheduler": "cosine",
+    "minimum_learning_rate": 1e-05,
+    "gradient_clip": 5.0,
+    "versions": {
+      "torch": "2.14.0",
+      "numpy": "2.5.3",
+      "scikit-learn": "1.9.1"
+    },
+    "parameter_count": 214433,
+    "best_epoch": 50,
+    "best_validation_macro_f1": 0.9412701244451972,
+    "epochs_completed": 50,
+    "elapsed_seconds": 467.7712603749969,
+    "validation_accuracy": 0.9889783564616527,
+    "validation_macro_precision": 0.9495518994932622,
+    "validation_macro_recall": 0.933575972124354,
+    "validation_s_f1": 0.8834498834498834,
+    "validation_f_f1": 0.8650793650793651,
+    "score_temperature": 2.8540542887787326,
+    "score_calibration": {
+      "method": "scalar temperature scaling",
+      "temperature": 2.8540542887787326,
+      "fit_count": 8755,
+      "audit_count": 8756,
+      "split_seed": 2026,
+      "source_checkpoint_sha256": "b7b2c92a8e34088a919fa1722cfa9ee64f800492924d920b8e322d7862642af6",
+      "audit_before": {
+        "nll": 0.06947768178738917,
+        "brier": 0.0174608775731322,
+        "ece_15_bins": 0.007954668910519314,
+        "accuracy": 0.9902923709456373
+      },
+      "audit_after": {
+        "nll": 0.03683354898770259,
+        "brier": 0.016492646125303878,
+        "ece_15_bins": 0.0022944860947984335,
+        "accuracy": 0.9902923709456373
+      },
+      "limitations": "Both partitions come from validation data already used for checkpoint selection. This is not pristine holdout or photo calibration."
+    },
+    "source_training_run": "models/deep/se_resnet1d_b32_seed42",
+    "calibration_created_utc": "2026-11-30T05:36:26.844869+00:00"
+  },
+  "validation": {
+    "accuracy": 0.9889783564616527,
+    "macro_f1": 0.9412701244451972,
+    "per_class": {
+      "N": {
+        "precision": 0.9935928349982777,
+        "recall": 0.9950324272112598,
+        "f1-score": 0.9943121100348168,
+        "support": 14494.0
+      },
+      "S": {
+        "precision": 0.9176755447941889,
+        "recall": 0.851685393258427,
+        "f1-score": 0.8834498834498834,
+        "support": 445.0
+      },
+      "V": {
+        "precision": 0.9682947729220223,
+        "recall": 0.9758203799654577,
+        "f1-score": 0.9720430107526882,
+        "support": 1158.0
+      },
+      "F": {
+        "precision": 0.8790322580645161,
+        "recall": 0.8515625,
+        "f1-score": 0.8650793650793651,
+        "support": 128.0
+      },
+      "Q": {
+        "precision": 0.9891640866873065,
+        "recall": 0.9937791601866252,
+        "f1-score": 0.991466252909232,
+        "support": 1286.0
+      },
+      "accuracy": 0.9889783564616527,
+      "macro avg": {
+        "precision": 0.9495518994932622,
+        "recall": 0.933575972124354,
+        "f1-score": 0.9412701244451972,
+        "support": 17511.0
+      },
+      "weighted avg": {
+        "precision": 0.9888279743849172,
+        "recall": 0.9889783564616527,
+        "f1-score": 0.9888685105021346,
+        "support": 17511.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        14422,
+        33,
+        19,
+        9,
+        11
+      ],
+      [
+        60,
+        379,
+        5,
+        0,
+        1
+      ],
+      [
+        19,
+        1,
+        1130,
+        6,
+        2
+      ],
+      [
+        8,
+        0,
+        11,
+        109,
+        0
+      ],
+      [
+        6,
+        0,
+        2,
+        0,
+        1278
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.9878951215055728,
+    "macro_f1": 0.9311642087013459,
+    "per_class": {
+      "N": {
+        "precision": 0.9920848678062991,
+        "recall": 0.9961916326305331,
+        "f1-score": 0.9941340089779956,
+        "support": 18118.0
+      },
+      "S": {
+        "precision": 0.9133064516129032,
+        "recall": 0.814748201438849,
+        "f1-score": 0.8612167300380228,
+        "support": 556.0
+      },
+      "V": {
+        "precision": 0.9688149688149689,
+        "recall": 0.9654696132596685,
+        "f1-score": 0.9671393981321342,
+        "support": 1448.0
+      },
+      "F": {
+        "precision": 0.8490566037735849,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8411214953271028,
+        "support": 162.0
+      },
+      "Q": {
+        "precision": 0.9943785134291068,
+        "recall": 0.9900497512437811,
+        "f1-score": 0.992209411031474,
+        "support": 1608.0
+      },
+      "accuracy": 0.9878951215055728,
+      "macro avg": {
+        "precision": 0.9435282810873726,
+        "recall": 0.919958506381233,
+        "f1-score": 0.9311642087013459,
+        "support": 21892.0
+      },
+      "weighted avg": {
+        "precision": 0.9876550299771925,
+        "recall": 0.9878951215055728,
+        "f1-score": 0.9876991019660789,
+        "support": 21892.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        18049,
+        39,
+        17,
+        8,
+        5
+      ],
+      [
+        92,
+        453,
+        10,
+        0,
+        1
+      ],
+      [
+        27,
+        4,
+        1398,
+        16,
+        3
+      ],
+      [
+        14,
+        0,
+        13,
+        135,
+        0
+      ],
+      [
+        11,
+        0,
+        5,
+        0,
+        1592
+      ]
+    ]
+  },
+  "cnn_test": {
+    "accuracy": 0.9591174858395761,
+    "macro_f1": 0.8223225028043896,
+    "per_class": {
+      "N": {
+        "precision": 0.9770975556044924,
+        "recall": 0.979578319902859,
+        "f1-score": 0.9783363651397388,
+        "support": 18118.0
+      },
+      "S": {
+        "precision": 0.8029411764705883,
+        "recall": 0.4910071942446043,
+        "f1-score": 0.609375,
+        "support": 556.0
+      },
+      "V": {
+        "precision": 0.9330422125181951,
+        "recall": 0.8853591160220995,
+        "f1-score": 0.9085754783841248,
+        "support": 1448.0
+      },
+      "F": {
+        "precision": 0.7133757961783439,
+        "recall": 0.691358024691358,
+        "f1-score": 0.7021943573667712,
+        "support": 162.0
+      },
+      "Q": {
+        "precision": 0.8519116855142703,
+        "recall": 0.9838308457711443,
+        "f1-score": 0.9131313131313131,
+        "support": 1608.0
+      },
+      "accuracy": 0.9591174858395761,
+      "macro avg": {
+        "precision": 0.8556736852571779,
+        "recall": 0.8062267001264131,
+        "f1-score": 0.8223225028043896,
+        "support": 21892.0
+      },
+      "weighted avg": {
+        "precision": 0.958613868060206,
+        "recall": 0.9591174858395761,
+        "f1-score": 0.9575186686328598,
+        "support": 21892.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        17748,
+        66,
+        75,
+        18,
+        211
+      ],
+      [
+        266,
+        273,
+        6,
+        1,
+        10
+      ],
+      [
+        93,
+        1,
+        1282,
+        26,
+        46
+      ],
+      [
+        32,
+        0,
+        10,
+        112,
+        8
+      ],
+      [
+        25,
+        0,
+        1,
+        0,
+        1582
+      ]
+    ]
+  },
+  "tuned_test": {
+    "accuracy": 0.9822766307326878,
+    "macro_f1": 0.9124695159432109,
+    "per_class": {
+      "N": {
+        "precision": 0.9892183288409704,
+        "recall": 0.9925488464510431,
+        "f1-score": 0.9908807890459267,
+        "support": 18118.0
+      },
+      "S": {
+        "precision": 0.8249027237354085,
+        "recall": 0.762589928057554,
+        "f1-score": 0.7925233644859813,
+        "support": 556.0
+      },
+      "V": {
+        "precision": 0.9621052631578947,
+        "recall": 0.9468232044198895,
+        "f1-score": 0.954403063000348,
+        "support": 1448.0
+      },
+      "F": {
+        "precision": 0.8214285714285714,
+        "recall": 0.8518518518518519,
+        "f1-score": 0.8363636363636363,
+        "support": 162.0
+      },
+      "Q": {
+        "precision": 0.9887920298879203,
+        "recall": 0.9875621890547264,
+        "f1-score": 0.9881767268201618,
+        "support": 1608.0
+      },
+      "accuracy": 0.9822766307326878,
+      "macro avg": {
+        "precision": 0.917289383410153,
+        "recall": 0.908275203967013,
+        "f1-score": 0.9124695159432109,
+        "support": 21892.0
+      },
+      "weighted avg": {
+        "precision": 0.981978852093067,
+        "recall": 0.9822766307326878,
+        "f1-score": 0.9820882444559902,
+        "support": 21892.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        17983,
+        84,
+        31,
+        8,
+        12
+      ],
+      [
+        118,
+        424,
+        8,
+        5,
+        1
+      ],
+      [
+        52,
+        3,
+        1371,
+        17,
+        5
+      ],
+      [
+        13,
+        1,
+        10,
+        138,
+        0
+      ],
+      [
+        13,
+        2,
+        5,
+        0,
+        1588
+      ]
+    ]
+  },
+  "reliability": {
+    "checkpoint_sha256": "588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20",
+    "temperature": 2.8540542887787326,
+    "test_before": {
+      "nll": 0.09978985340177168,
+      "brier": 0.02158820884028307,
+      "ece_15_bins": 0.009468375135154647,
+      "accuracy": 0.9878951215055728
+    },
+    "test_after": {
+      "nll": 0.04789508046915546,
+      "brier": 0.019911825877030987,
+      "ece_15_bins": 0.0015649844415941703,
+      "accuracy": 0.9878951215055728
+    },
+    "temperature_fitted_on_test": false,
+    "scope": "Already-inspected prepared CSV benchmark; no real-photo calibration claim."
+  },
+  "external": {
+    "checkpoint": "models/deep/se_resnet1d_calibrated_seed42/se_resnet1d.pt",
+    "checkpoint_sha256": "588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20",
+    "scope": "Four crop-assisted external images; no beat-level reference labels or image accuracy/F1.",
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "reference_labels_available": false,
+    "examples": [
+      {
+        "number": 7,
+        "image": "testing samples/teacher demo/example_07.png",
+        "image_sha256": "9ec484fab6643e25095cf527fe6bf29a0a4fd01c2da9153f3d21618f4d32d38f",
+        "source_condition": "Normal sinus rhythm",
+        "selected_lead": "II",
+        "white_point_rgb": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "beat_count": 10,
+        "review_count": 2,
+        "status": "converted",
+        "prediction_counts": {
+          "N": 9,
+          "S": 0,
+          "V": 0,
+          "F": 1,
+          "Q": 0
+        },
+        "predictions": [
+          "N",
+          "F",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N"
+        ],
+        "scores": [
+          [
+            0.9954783320426941,
+            0.0005555059178732336,
+            0.002928741741925478,
+            0.000449942221166566,
+            0.0005873654736205935
+          ],
+          [
+            0.26561716198921204,
+            0.029293596744537354,
+            0.3311476409435272,
+            0.361555814743042,
+            0.012385829351842403
+          ],
+          [
+            0.9896078705787659,
+            0.0003837854019366205,
+            0.004237825516611338,
+            0.005429472308605909,
+            0.00034108225372619927
+          ],
+          [
+            0.8556205034255981,
+            0.06034308671951294,
+            0.044293712824583054,
+            0.03939688578248024,
+            0.0003458067658357322
+          ],
+          [
+            0.9887472987174988,
+            0.00022500658815260977,
+            0.007062566000968218,
+            0.003909100312739611,
+            5.6082597438944504e-05
+          ],
+          [
+            0.7744037508964539,
+            0.0010377130238339305,
+            0.22208598256111145,
+            0.002417700132355094,
+            5.4813244787510484e-05
+          ],
+          [
+            0.9988663196563721,
+            6.411291542463005e-05,
+            0.0004000779881607741,
+            0.000616744626313448,
+            5.2783332648687065e-05
+          ],
+          [
+            0.9865942001342773,
+            0.00018955825362354517,
+            0.012610075995326042,
+            0.0005235543358139694,
+            8.263136987807229e-05
+          ],
+          [
+            0.9764512777328491,
+            0.00017633187235333025,
+            0.017467457801103592,
+            0.0057756626047194,
+            0.00012929043441545218
+          ],
+          [
+            0.9995111227035522,
+            0.00010482859943294898,
+            0.00017459000810049474,
+            0.00014898991503287107,
+            6.0472582845250145e-05
+          ]
+        ],
+        "review_required": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "input_format": "paper",
+        "large_box_pixels": 27.0,
+        "paper_speed_mm_s": 25,
+        "rotation": 0.0,
+        "automatic_bounds": [
+          0,
+          8,
+          1331,
+          87
+        ],
+        "notices": [],
+        "rr_seconds": 0.88,
+        "window_samples": 132
+      },
+      {
+        "number": 8,
+        "image": "testing samples/teacher demo/example_08.png",
+        "image_sha256": "a976fb7b0086ce152f2f6eaf932d40091398c0d244762d1e6fd64ad83b68ed15",
+        "source_condition": "Left bundle branch block",
+        "selected_lead": "V5",
+        "white_point_rgb": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "beat_count": 8,
+        "review_count": 4,
+        "status": "converted",
+        "prediction_counts": {
+          "N": 4,
+          "S": 0,
+          "V": 4,
+          "F": 0,
+          "Q": 0
+        },
+        "predictions": [
+          "V",
+          "N",
+          "N",
+          "V",
+          "V",
+          "N",
+          "V",
+          "N"
+        ],
+        "scores": [
+          [
+            0.3077189326286316,
+            0.0005431515746749938,
+            0.6862358450889587,
+            0.004419450182467699,
+            0.001082657021470368
+          ],
+          [
+            0.9812474846839905,
+            0.00030084181344136596,
+            0.017706066370010376,
+            0.00048608938232064247,
+            0.0002595875703264028
+          ],
+          [
+            0.9303234219551086,
+            0.0008988965419121087,
+            0.06676211208105087,
+            0.0017841802909970284,
+            0.0002313450095243752
+          ],
+          [
+            0.24478130042552948,
+            0.0006740057142451406,
+            0.7528828978538513,
+            0.00127593451179564,
+            0.00038581102853640914
+          ],
+          [
+            0.15747642517089844,
+            0.0003496185236144811,
+            0.840057373046875,
+            0.0016506323590874672,
+            0.00046600581845268607
+          ],
+          [
+            0.8188002705574036,
+            0.00039909110637381673,
+            0.1802205741405487,
+            0.00025983326486311853,
+            0.00032015115721151233
+          ],
+          [
+            0.2069067358970642,
+            0.0008114093798212707,
+            0.7851245403289795,
+            0.006668757647275925,
+            0.0004885960952378809
+          ],
+          [
+            0.6593536734580994,
+            0.0011595619143918157,
+            0.3313831090927124,
+            0.006318983156234026,
+            0.001784615800715983
+          ]
+        ],
+        "review_required": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "input_format": "paper",
+        "large_box_pixels": 27.0,
+        "paper_speed_mm_s": 25,
+        "rotation": 0.0,
+        "automatic_bounds": [
+          0,
+          0,
+          1333,
+          81
+        ],
+        "notices": [],
+        "rr_seconds": 1.0,
+        "window_samples": 150
+      },
+      {
+        "number": 9,
+        "image": "testing samples/teacher demo/example_09.png",
+        "image_sha256": "f381015faca3a11ba159f7cfbe9a9ab8dc80dda3d85ba9748d537c5f78f7c25d",
+        "source_condition": "Atrial flutter",
+        "selected_lead": "II",
+        "white_point_rgb": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "beat_count": 14,
+        "review_count": 4,
+        "status": "converted",
+        "prediction_counts": {
+          "N": 7,
+          "S": 0,
+          "V": 4,
+          "F": 3,
+          "Q": 0
+        },
+        "predictions": [
+          "F",
+          "V",
+          "F",
+          "V",
+          "V",
+          "N",
+          "N",
+          "V",
+          "F",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N"
+        ],
+        "scores": [
+          [
+            0.0885758176445961,
+            0.000443606375483796,
+            0.08572439104318619,
+            0.8197023868560791,
+            0.005553719587624073
+          ],
+          [
+            0.3139905631542206,
+            0.0030317187774926424,
+            0.6379036903381348,
+            0.04218112677335739,
+            0.002892959164455533
+          ],
+          [
+            0.04815027490258217,
+            6.38013516436331e-05,
+            0.0007270222413353622,
+            0.9510155916213989,
+            4.324840847402811e-05
+          ],
+          [
+            0.19237136840820312,
+            7.73668652982451e-05,
+            0.5472531318664551,
+            0.24749451875686646,
+            0.012803612276911736
+          ],
+          [
+            0.015246707946062088,
+            0.0005026838625781238,
+            0.9722219705581665,
+            0.011660289019346237,
+            0.00036833452759310603
+          ],
+          [
+            0.5091273188591003,
+            0.0004288195341359824,
+            0.004091461654752493,
+            0.48374858498573303,
+            0.0026037723291665316
+          ],
+          [
+            0.9111613631248474,
+            0.0016997248167172074,
+            0.03542953357100487,
+            0.04505684971809387,
+            0.006652575917541981
+          ],
+          [
+            0.3842894434928894,
+            0.00014997541438788176,
+            0.3888849914073944,
+            0.2264513075351715,
+            0.00022422651818487793
+          ],
+          [
+            0.1402161568403244,
+            2.336446959816385e-05,
+            0.023832282051444054,
+            0.8348965644836426,
+            0.0010316336993128061
+          ],
+          [
+            0.8483974933624268,
+            0.0001648374745855108,
+            0.012394385412335396,
+            0.11861176788806915,
+            0.02043144218623638
+          ],
+          [
+            0.9967057108879089,
+            0.0002510935009922832,
+            0.00111668324097991,
+            0.0010445580119267106,
+            0.0008819730137474835
+          ],
+          [
+            0.9899017810821533,
+            0.00025394075782969594,
+            0.0001816164149204269,
+            0.009305893443524837,
+            0.0003567262028809637
+          ],
+          [
+            0.9999898672103882,
+            5.780838137070532e-07,
+            7.229662912777712e-08,
+            8.108144356810953e-06,
+            1.271830001314811e-06
+          ],
+          [
+            0.9999797344207764,
+            1.5583735546442767e-07,
+            2.2525239273818443e-06,
+            1.5920379610179225e-06,
+            1.6237378076766618e-05
+          ]
+        ],
+        "review_required": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "input_format": "paper",
+        "large_box_pixels": 27.0,
+        "paper_speed_mm_s": 25,
+        "rotation": 0.0,
+        "automatic_bounds": [
+          0,
+          1,
+          1328,
+          90
+        ],
+        "notices": [],
+        "rr_seconds": 0.604,
+        "window_samples": 91
+      },
+      {
+        "number": 10,
+        "image": "testing samples/teacher demo/example_10.png",
+        "image_sha256": "f8908eca6d0f7b662d40fe43f09d4ea514233c4c73dc585c4961915db59e273f",
+        "source_condition": "Ventricular paced rhythm",
+        "selected_lead": "aVL",
+        "white_point_rgb": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "beat_count": 2,
+        "review_count": 0,
+        "status": "converted",
+        "prediction_counts": {
+          "N": 2,
+          "S": 0,
+          "V": 0,
+          "F": 0,
+          "Q": 0
+        },
+        "predictions": [
+          "N",
+          "N"
+        ],
+        "scores": [
+          [
+            0.999365508556366,
+            1.0439981679155608e-06,
+            3.0511815566569567e-05,
+            7.330895459745079e-05,
+            0.0005296351737342775
+          ],
+          [
+            0.9999512434005737,
+            1.4537585002472042e-07,
+            3.4744439290079754e-06,
+            2.942319042631425e-05,
+            1.5783365597599186e-05
+          ]
+        ],
+        "review_required": [
+          false,
+          false
+        ],
+        "input_format": "paper",
+        "large_box_pixels": 30.0,
+        "paper_speed_mm_s": 25,
+        "rotation": 0.0,
+        "automatic_bounds": [
+          0,
+          15,
+          356,
+          88
+        ],
+        "notices": [],
+        "rr_seconds": 0.776,
+        "window_samples": 117
+      }
+    ]
+  },
+  "checkpoint_relative_path": "models/deep/se_resnet1d_calibrated_seed42/se_resnet1d.pt",
+  "checkpoint_sha256": "588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20",
+  "format_status": "IEEE conference-style A4, two columns; teacher template supplied as screenshots only",
+  "source_paths": [
+    "models/deep/se_resnet1d_calibrated_seed42",
+    "reports/deep_learning/se_resnet1d_calibrated_seed42/benchmark",
+    "reports/csv/comparison.json",
+    "reports/image_import/external_images.json",
+    "testing samples/teacher demo/external_sources.json"
+  ]
+}

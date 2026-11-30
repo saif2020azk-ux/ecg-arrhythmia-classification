@@ -1,0 +1,11 @@
+# Keep document and model bytes intact across operating systems.
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.pt binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.csv -text
+"testing samples/teacher demo/external originals/PHYSIONET_LICENSE.txt" binary

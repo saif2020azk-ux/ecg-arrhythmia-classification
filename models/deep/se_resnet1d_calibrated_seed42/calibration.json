@@ -1,0 +1,21 @@
+{
+  "method": "scalar temperature scaling",
+  "temperature": 2.8540542887787326,
+  "fit_count": 8755,
+  "audit_count": 8756,
+  "split_seed": 2026,
+  "source_checkpoint_sha256": "b7b2c92a8e34088a919fa1722cfa9ee64f800492924d920b8e322d7862642af6",
+  "audit_before": {
+    "nll": 0.06947768178738917,
+    "brier": 0.0174608775731322,
+    "ece_15_bins": 0.007954668910519314,
+    "accuracy": 0.9902923709456373
+  },
+  "audit_after": {
+    "nll": 0.03683354898770259,
+    "brier": 0.016492646125303878,
+    "ece_15_bins": 0.0022944860947984335,
+    "accuracy": 0.9902923709456373
+  },
+  "limitations": "Both partitions come from validation data already used for checkpoint selection. This is not pristine holdout or photo calibration."
+}

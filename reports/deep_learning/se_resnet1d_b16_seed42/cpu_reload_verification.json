@@ -1,0 +1,21 @@
+{
+  "architecture": "se_resnet1d",
+  "model_config": {
+    "dropout": 0.1,
+    "base_channels": 16,
+    "pool_bins": 4
+  },
+  "checkpoint_epoch": 38,
+  "checkpoint_sha256": "260fb6def643e1b85908391191008d75979262d8eba45397dba6a68d875b4267",
+  "cpu_validation_accuracy": 0.9878362172348809,
+  "cpu_validation_macro_f1": 0.9343218874094334,
+  "cpu_validation_macro_precision": 0.9411820787602092,
+  "cpu_validation_macro_recall": 0.9278047941531927,
+  "cpu_validation_s_f1": 0.8832369942196532,
+  "cpu_validation_f_f1": 0.8379446640316206,
+  "maximum_probability_difference": 7.18235969543457e-06,
+  "changed_validation_argmax": 0,
+  "validation_count": 17511,
+  "same_saved_training_and_validation_indices": true,
+  "test_predictions_performed": false
+}

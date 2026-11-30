@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-29T18:50:28.614447+00:00",
+  "status": "complete",
+  "architecture": "resnet1d",
+  "class_codes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+  "checkpoint_sha256": "0b78177771b5b4771e038c9ac4659abbbf40f127497dbce0989ca2dec0345a9b",
+  "checkpoint": "/Users/saif/projects/PROJECT_ARRHYTHMIA_CLASSIFICATION/models/deep/resnet1d_seed42/resnet1d.pt",
+  "checkpoint_epoch": 18,
+  "train_count": 70043,
+  "validation_count": 17511,
+  "test_count": 21892,
+  "protocol": "supplied CSV test split; stratified beat-level validation; patient independence unverified",
+  "selection": "Checkpoint frozen before test inference; no selection or tuning in this command.",
+  "limitations": [
+    "Validation data selected the training checkpoint.",
+    "The existing CSV test benchmark has been inspected in earlier experiments.",
+    "Prepared CSVs do not establish patient independence.",
+    "Waveform evaluation does not measure real-photo accuracy."
+  ],
+  "validation_accuracy": 0.9483181999885786,
+  "validation_macro_f1": 0.8248948647545322,
+  "test_accuracy": 0.9442262013520921,
+  "test_macro_f1": 0.8212308778186083
+}

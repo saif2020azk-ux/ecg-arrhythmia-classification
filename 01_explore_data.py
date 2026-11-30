@@ -22,7 +22,8 @@ print("pandas", pd.__version__)
 # %%
 # Load the data. header=None matters: the CSV has no column-name row,
 # so without it pandas would eat the first heartbeat and treat it as headers.
-DATA_DIR = Path("ECG_Signals_Dataset")
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "ECG_Signals_Dataset"
 
 train_df = pd.read_csv(DATA_DIR / "mitbih_train.csv", header=None)
 test_df = pd.read_csv(DATA_DIR / "mitbih_test.csv", header=None)
@@ -150,7 +151,7 @@ plt.show()
 # %%
 # Save the arrays so the next script loads in a second instead of
 # re-reading 400 MB of CSV.
-OUT = Path("processed")
+OUT = ROOT / "processed"
 OUT.mkdir(exist_ok=True)
 
 np.savez_compressed(OUT / "mitbih.npz",

@@ -1,0 +1,38 @@
+MILESTONE 4 — PRESENTATION AND DEMONSTRATION NOTES
+
+SLIDE 1 — Project overview
+My project classifies prepared ECG heartbeat waveforms into five dataset categories. I developed the data pipeline, trained and compared models, added calibration, and integrated the local application. The active model is a custom 1D residual network with SE attention.
+
+SLIDE 2 — Task boundaries
+N is a dataset grouping, not a declaration that a patient is healthy. S is supraventricular ectopic, V ventricular ectopic, F fusion, and Q unclassifiable/paced. A full ECG diagnosis is a broader task.
+
+SLIDE 3 — Data protocol
+There are 70,043 training, 17,511 validation and 21,892 supplied test beats, with 187 features per beat. Saved indices make comparisons consistent. Patient IDs are unavailable. The test set was inspected before, so I do not call it a pristine holdout.
+
+SLIDE 4 — Architecture
+The stem uses 32 channels, followed by residual blocks with 32, 64 and 128 channels. SE gates reweight channels. Four temporal pooling bins preserve coarse position information, followed by a 64-unit dense layer and five logits. There are 214,433 parameters. This is not standard image ResNet-18 or a novel attention algorithm.
+
+SLIDE 5 — Training
+The selected configuration uses AdamW, square-root class weighting, cosine learning-rate decay, dropout 0.1, batch 256, seed 42 and 50 epochs. Validation macro F1 selected epoch 50 and width 32. The comparison changes several factors, so it is not an isolated attention ablation.
+
+SLIDE 6 — Results
+The existing test benchmark improves from 95.91% accuracy and 0.8223 macro F1 for the original CNN to 98.79% and 0.9312 for the active SE model. Macro precision is 94.35% and macro recall 92.00%. These values describe prepared signals, not photographs.
+
+SLIDE 7 — Errors
+S and F remain weaker than other categories, with test F1 values of 0.8612 and 0.8411. Macro F1 gives each class equal weight, preventing dominant N beats from hiding minority errors. More subject-separated data and multiple seeds are needed.
+
+SLIDE 8 — Confidence
+The model score is per-beat support, not overall accuracy or the chance of a patient having a disease. Temperature scaling changes score magnitudes, not the winning class. The ambiguous built-in S example is flagged for review rather than shown as a confident success. Photo calibration is unverified.
+
+SLIDE 9 — External images
+Examples 01–06 are generated dataset plots. Examples 07–10 come from published ECG image files, with original files, licences, crop coordinates and hashes retained. They are crop-assisted tests; source recording conditions are not beat-level labels. I report extraction and predictions, and do not invent image accuracy or F1.
+
+SLIDE 10 — Demonstration and conclusion
+Start with a prepared CSV, then upload external images using ECG image. Inspect the extracted waveform and review flags; download the results. My next priorities are an independently labeled image cohort and patient-separated model evaluation. The project is for educational research, not clinical diagnosis.
+
+LIVE COMMAND
+.venv/bin/python -m streamlit run app.py
+http://localhost:8501
+
+IMAGE CHECKS
+See testing samples/teacher demo/EXTERNAL_IMAGES.md for sources, preparation and actual model outputs. Use the paper-image route, not the prepared-plot override, for images 07–10.

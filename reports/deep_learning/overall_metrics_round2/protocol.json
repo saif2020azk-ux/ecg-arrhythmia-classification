@@ -1,0 +1,39 @@
+{
+  "objective": "Improve validation accuracy, macro precision, macro recall and macro F1 together, with no regression in S or F class F1.",
+  "reference_run": "models/deep/resnet1d_tuned_mps_seed42",
+  "reference_validation": {
+    "accuracy": 0.983952943863857,
+    "macro_precision": 0.9217450624239237,
+    "macro_recall": 0.9152092622414875,
+    "macro_f1": 0.9184285137757341,
+    "S_f1": 0.814139110604333,
+    "F_f1": 0.8326848249027238
+  },
+  "candidate_runs": [
+    "models/deep/se_resnet1d_b16_seed42",
+    "models/deep/se_resnet1d_b32_seed42"
+  ],
+  "fixed_recipe": {
+    "architecture": "se_resnet1d",
+    "pool_bins": 4,
+    "dropout": 0.1,
+    "class_weight_power": 0.5,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "learning_rate": 0.001,
+    "scheduler": "cosine",
+    "minimum_learning_rate": 0.00001,
+    "gradient_clip": 5,
+    "epochs": 50,
+    "patience": 15,
+    "batch_size": 256,
+    "seed": 42,
+    "split_from": "models/csv",
+    "evaluation": "validation-only during training"
+  },
+  "checkpoint_selection": "Highest five-class validation macro F1 in each run. Apply all promotion guards to the resulting frozen checkpoint.",
+  "promotion": "All four validation aggregate metrics must be at least the reference values, macro F1 must strictly increase, and S/F F1 must not decrease. Rank eligible candidates by validation macro F1, then accuracy, then smaller parameter count.",
+  "benchmark": "Evaluate only the selected frozen candidate once on the already-inspected supplied CSV test benchmark. Do not tune or choose another checkpoint using benchmark results.",
+  "scope": "These are combined architecture/training configuration comparisons, not isolated proof of attention benefits. Patient independence and patient-photo accuracy remain unverified.",
+  "attention_reference": "https://arxiv.org/abs/1709.01507"
+}

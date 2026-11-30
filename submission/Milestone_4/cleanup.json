@@ -1,0 +1,84 @@
+{
+  "scope": "Superseded root-level academic documents, unused external candidates and generated caches; models, datasets, metric evidence and user diary preserved.",
+  "removed": [
+    {
+      "path": "ECG_Arrhythmia_Presentation.pdf",
+      "bytes": 956772,
+      "sha256": "982ba72ec4948c45e322f38a279d9bd2947cf8948250f867d5d471deb696d7de"
+    },
+    {
+      "path": "ECG_Arrhythmia_Presentation.pptx",
+      "bytes": 116745,
+      "sha256": "18b4460970e380a164dcdc77884b3e4be9ce6522744cbc1cf14f2d4083924563"
+    },
+    {
+      "path": "ECG_Arrhythmia_Presentation_Compatible.pptx",
+      "bytes": 836557,
+      "sha256": "dc72c582de42f83fd1bc3c1921e1c11660cc96a4a60bb0067bd31214863180cf"
+    },
+    {
+      "path": "ECG_Arrhythmia_Project_Blueprint.pdf",
+      "bytes": 256391,
+      "sha256": "a4b526dd79f3cce083563dcfdc334c7164a8cbbbd9103c9bcb22203be189e38f"
+    },
+    {
+      "path": "PRESENTATION_GUIDE.md",
+      "bytes": 16005,
+      "sha256": "72a596ca1f61c5408db6bfdbd2fe501386899c9fa6d83de331c004b6176f51d7"
+    },
+    {
+      "path": ".DS_Store",
+      "bytes": 12292,
+      "sha256": "1ecd3652ac7668c214dfa7907eb6af8ebe2574589e43de33e0ab92fa23e32017"
+    },
+    {
+      "path": "testing samples/.DS_Store",
+      "bytes": 8196,
+      "sha256": "1242522871808b0a77ddaa2e422338872737b0392ae11599c591852330d3dd13"
+    },
+    {
+      "path": "testing samples/teacher demo/example_11.png",
+      "bytes": 67046,
+      "sha256": "f8908eca6d0f7b662d40fe43f09d4ea514233c4c73dc585c4961915db59e273f"
+    },
+    {
+      "path": "testing samples/teacher demo/external originals/10_atrial_paced.jpg",
+      "bytes": 1910890,
+      "sha256": "be578c3dad5bc9db0255e21fc6cc09d2bc74da80a82faf1edaa1845cfa56b9a3"
+    },
+    {
+      "path": "testing samples/teacher demo/external originals/10_atrial_fibrillation.png",
+      "bytes": 12135497,
+      "sha256": "666d4aa4504fb50062f2fc88141becd4bd5254983d6eb164eed426d7e42f5fee"
+    },
+    {
+      "path": "testing samples/teacher demo/external originals/09_complete_block.jpg",
+      "bytes": 709480,
+      "sha256": "8800978c3c5039c46c32d077a6673c44ecc6056c8857985ff3f9443645e4c017"
+    },
+    {
+      "path": "testing samples/teacher demo/external originals/09_vt.jpg",
+      "bytes": 664501,
+      "sha256": "93d4a6b43b1c32b6dade4d33fb1d268181ea8050805e15412d2d096bf2464591"
+    },
+    {
+      "path": "testing samples/teacher demo/external originals/physionet_index.html",
+      "bytes": 1550,
+      "sha256": "57dd425915ec402994b86db44cee5aff14f461728702990d7d26f23418d260e5"
+    },
+    {
+      "path": "submission/Milestone_4/previews/report_05.png",
+      "bytes": 60516,
+      "sha256": "e1da7f566e528ce4f68117ca3d5f3fc07868319770b34f405524dcbd32c145a0"
+    },
+    {
+      "path": "__pycache__",
+      "bytes": 112921
+    },
+    {
+      "path": "tests/__pycache__",
+      "bytes": 57423
+    }
+  ],
+  "bytes_removed": 17922782
+}

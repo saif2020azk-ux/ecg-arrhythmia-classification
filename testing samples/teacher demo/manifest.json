@@ -1,0 +1,712 @@
+{
+  "selection": "Originally selected with the original 1D CNN: for each class, scan its first 256 test rows in dataset order and take the first correctly classified on both the original signal and automatic image path. Also retain the previously discussed heartbeat_03 CNN failure. Current-model refreshes do not reselect these files.",
+  "intended_use": "Illustrative teacher demo only. Selection used predictions; this is not a random sample or accuracy estimate.",
+  "source": "processed/mitbih.npz: X_test and y_test; dataset labels supply the reference answers",
+  "checkpoint_sha256": "588f8372516088ece6ee98f6a3e316097a6d4d3932625fc9b4354519f3c02e20",
+  "examples": [
+    {
+      "image": "example_01.png",
+      "csv": "example_01.csv",
+      "test_row_zero_based": 0,
+      "dataset_label": "N",
+      "purpose": "Originally selected as a successful original-CNN illustration; retained unchanged for the current model",
+      "candidates_examined": 1,
+      "image_sha256": "f795a7effb3956d1c510612178930eba62794c08f15d4520f265b2f95fe632f3",
+      "historical_original_cnn": {
+        "on_original_csv": "N",
+        "on_uploaded_image": "N",
+        "image_model_scores": {
+          "N": 0.9972002506256104,
+          "S": 0.0023134443908929825,
+          "V": 2.135096838173922e-05,
+          "F": 0.00045886781299486756,
+          "Q": 6.0100501286797225e-06
+        },
+        "purpose_at_selection": "Selected correctly classified illustration; not an accuracy sample"
+      },
+      "model_on_original_csv": "N",
+      "model_on_uploaded_image": "N",
+      "original_model_scores": {
+        "N": 0.9998822212219238,
+        "S": 3.471619129413739e-05,
+        "V": 4.047314178023953e-06,
+        "F": 7.099759386619553e-05,
+        "Q": 8.001868081919383e-06
+      },
+      "image_model_scores": {
+        "N": 0.9999086856842041,
+        "S": 3.4556182072265074e-05,
+        "V": 2.609366447359207e-06,
+        "F": 4.931346484227106e-05,
+        "Q": 4.759594958159141e-06
+      },
+      "csv_sha256": "e2a058b1fe9c3efca54a63a89240e735314940495b5d64de3b779c8918b192dd"
+    },
+    {
+      "image": "example_02.png",
+      "csv": "example_02.csv",
+      "test_row_zero_based": 18122,
+      "dataset_label": "S",
+      "purpose": "Originally selected as a successful original-CNN illustration; retained unchanged for the current model",
+      "candidates_examined": 5,
+      "image_sha256": "725b07a453b4def00160d1002cfa487dc2f657b591ce512cf9c0b414f005e516",
+      "historical_original_cnn": {
+        "on_original_csv": "S",
+        "on_uploaded_image": "S",
+        "image_model_scores": {
+          "N": 0.45440492033958435,
+          "S": 0.5434309840202332,
+          "V": 0.0009991450933739543,
+          "F": 0.001068178447894752,
+          "Q": 9.677121124695987e-05
+        },
+        "purpose_at_selection": "Selected correctly classified illustration; not an accuracy sample"
+      },
+      "model_on_original_csv": "S",
+      "model_on_uploaded_image": "S",
+      "original_model_scores": {
+        "N": 0.00512010557577014,
+        "S": 0.9947446584701538,
+        "V": 7.258942059706897e-05,
+        "F": 1.3873886018700432e-05,
+        "Q": 4.878552499576472e-05
+      },
+      "image_model_scores": {
+        "N": 0.0034149675630033016,
+        "S": 0.9964985847473145,
+        "V": 4.767383143189363e-05,
+        "F": 8.283711395051796e-06,
+        "Q": 3.0381690521608107e-05
+      },
+      "csv_sha256": "b88868d2e025a4cf498505abd1b86c480eb0b9fc661fbcdf313d0357098840f9"
+    },
+    {
+      "image": "example_03.png",
+      "csv": "example_03.csv",
+      "test_row_zero_based": 18676,
+      "dataset_label": "V",
+      "purpose": "Originally selected as a successful original-CNN illustration; retained unchanged for the current model",
+      "candidates_examined": 3,
+      "image_sha256": "56882cc79615ea4532549194bc0ce413ca77e512c1e3b84ea496939f93cd63b6",
+      "historical_original_cnn": {
+        "on_original_csv": "V",
+        "on_uploaded_image": "V",
+        "image_model_scores": {
+          "N": 2.7946192858507857e-05,
+          "S": 2.5655901481513865e-05,
+          "V": 0.999778687953949,
+          "F": 0.00016290652274619788,
+          "Q": 4.791610990650952e-06
+        },
+        "purpose_at_selection": "Selected correctly classified illustration; not an accuracy sample"
+      },
+      "model_on_original_csv": "V",
+      "model_on_uploaded_image": "V",
+      "original_model_scores": {
+        "N": 2.4159222448361106e-05,
+        "S": 2.77916774393816e-06,
+        "V": 0.999932050704956,
+        "F": 3.713279511430301e-05,
+        "Q": 3.862045105051948e-06
+      },
+      "image_model_scores": {
+        "N": 1.7169211787404492e-05,
+        "S": 2.7158696411788696e-06,
+        "V": 0.9999392032623291,
+        "F": 3.7704408896388486e-05,
+        "Q": 3.2217624266195344e-06
+      },
+      "csv_sha256": "f31097929c28a3791f94795cb06cdf0283c2a824cf1729fb2e7f64b85b7e0bc1"
+    },
+    {
+      "image": "example_04.png",
+      "csv": "example_04.csv",
+      "test_row_zero_based": 20122,
+      "dataset_label": "F",
+      "purpose": "Originally selected as a successful original-CNN illustration; retained unchanged for the current model",
+      "candidates_examined": 1,
+      "image_sha256": "a965c2a130d4be156845f8a5d1965c55bfd2553b615cfd7d68eb27328bcf99e3",
+      "historical_original_cnn": {
+        "on_original_csv": "F",
+        "on_uploaded_image": "F",
+        "image_model_scores": {
+          "N": 0.013958483934402466,
+          "S": 0.0002582149754744023,
+          "V": 0.0029768655076622963,
+          "F": 0.982700765132904,
+          "Q": 0.00010565767297521234
+        },
+        "purpose_at_selection": "Selected correctly classified illustration; not an accuracy sample"
+      },
+      "model_on_original_csv": "F",
+      "model_on_uploaded_image": "F",
+      "original_model_scores": {
+        "N": 0.0014188314089551568,
+        "S": 2.255381559734815e-06,
+        "V": 0.0001746088091749698,
+        "F": 0.9984021782875061,
+        "Q": 2.151441549358424e-06
+      },
+      "image_model_scores": {
+        "N": 0.0010255227098241448,
+        "S": 2.018203304032795e-06,
+        "V": 0.0001905362878460437,
+        "F": 0.9987803101539612,
+        "Q": 1.650842250455753e-06
+      },
+      "csv_sha256": "1e90df554243bd4ede31632112e53abb3d4049619ce209ddb4929e4fd0aea061"
+    },
+    {
+      "image": "example_05.png",
+      "csv": "example_05.csv",
+      "test_row_zero_based": 20286,
+      "dataset_label": "Q",
+      "purpose": "Originally selected as a successful original-CNN illustration; retained unchanged for the current model",
+      "candidates_examined": 3,
+      "image_sha256": "cdf4f43f91c512a1c93a77b200915e31db4942ad7987e65222ada44d9e612fda",
+      "historical_original_cnn": {
+        "on_original_csv": "Q",
+        "on_uploaded_image": "Q",
+        "image_model_scores": {
+          "N": 1.992586112464778e-05,
+          "S": 5.538824098039186e-06,
+          "V": 9.275374031858519e-05,
+          "F": 6.306104438635884e-08,
+          "Q": 0.9998817443847656
+        },
+        "purpose_at_selection": "Selected correctly classified illustration; not an accuracy sample"
+      },
+      "model_on_original_csv": "Q",
+      "model_on_uploaded_image": "Q",
+      "original_model_scores": {
+        "N": 0.0009060478769242764,
+        "S": 7.446427844115533e-06,
+        "V": 0.000299642764730379,
+        "F": 1.6785912748673582e-06,
+        "Q": 0.9987850785255432
+      },
+      "image_model_scores": {
+        "N": 0.0010345819173380733,
+        "S": 1.0305720024916809e-05,
+        "V": 0.0004137481446377933,
+        "F": 1.87149191788194e-06,
+        "Q": 0.9985395669937134
+      },
+      "csv_sha256": "e66fe93a821b2a1a42a4fa9b460dd6be1ab4e810068ee154a97112b72898a245"
+    },
+    {
+      "image": "example_06.png",
+      "csv": "example_06.csv",
+      "test_row_zero_based": 18674,
+      "dataset_label": "V",
+      "purpose": "Previously discussed heartbeat_03 example, which the original CNN misclassified; current predictions are recorded separately",
+      "candidates_examined": null,
+      "image_sha256": "62c41d24eb6487c44c4affcc1d41429238e423c94995e151b8234db2ae9ebf8a",
+      "historical_original_cnn": {
+        "on_original_csv": "Q",
+        "on_uploaded_image": "Q",
+        "image_model_scores": {
+          "N": 0.0006900971638970077,
+          "S": 0.0005945365410298109,
+          "V": 0.2502017319202423,
+          "F": 0.0007437808089889586,
+          "Q": 0.7477697730064392
+        },
+        "purpose_at_selection": "Known failure retained for discussion: original heartbeat_03 example"
+      },
+      "model_on_original_csv": "V",
+      "model_on_uploaded_image": "V",
+      "original_model_scores": {
+        "N": 0.00025911489501595497,
+        "S": 9.598188626114279e-06,
+        "V": 0.9996508359909058,
+        "F": 6.883386231493205e-05,
+        "Q": 1.1666516002151184e-05
+      },
+      "image_model_scores": {
+        "N": 0.0001708273630356416,
+        "S": 5.505084118340164e-06,
+        "V": 0.9997730851173401,
+        "F": 4.4251537474337965e-05,
+        "Q": 6.364341516018612e-06
+      },
+      "csv_sha256": "987497d4f606d977ee179a9ca9aa54f32a9d8f99f1d9c384a8383951e68042e4"
+    }
+  ],
+  "selection_model": {
+    "model_architecture": "cnn",
+    "model_checkpoint": "models/csv/cnn.pt",
+    "checkpoint_sha256": "0e1f14045f08b9e512f6cb90e31586b8746ea71ac01add56c74eeb664db40840"
+  },
+  "historical_original_cnn": {
+    "model_architecture": "cnn",
+    "model_checkpoint": "models/csv/cnn.pt",
+    "checkpoint_sha256": "0e1f14045f08b9e512f6cb90e31586b8746ea71ac01add56c74eeb664db40840",
+    "full_csv_test_accuracy": 0.9591174858395761,
+    "full_csv_test_macro_f1": 0.8223225028043896
+  },
+  "model_architecture": "se_resnet1d",
+  "model_checkpoint": "models/deep/se_resnet1d_calibrated_seed42/se_resnet1d.pt",
+  "refresh_policy": "Existing six images, CSVs, labels and test-row provenance retained; predictions recomputed with the app's active checkpoint. No replacements selected.",
+  "prediction_history": [
+    {
+      "model_architecture": "resnet1d",
+      "model_checkpoint": "models/deep/resnet1d_seed42/resnet1d.pt",
+      "checkpoint_sha256": "0b78177771b5b4771e038c9ac4659abbbf40f127497dbce0989ca2dec0345a9b",
+      "examples": [
+        {
+          "image": "example_01.png",
+          "csv": "example_01.csv",
+          "test_row_zero_based": 0,
+          "dataset_label": "N",
+          "model_on_original_csv": "N",
+          "model_on_uploaded_image": "N",
+          "original_model_scores": {
+            "N": 0.9961267113685608,
+            "S": 0.0038254326209425926,
+            "V": 1.1137813089590054e-06,
+            "F": 4.672140858019702e-05,
+            "Q": 9.775497744612949e-08
+          },
+          "image_model_scores": {
+            "N": 0.9954556226730347,
+            "S": 0.00443463446572423,
+            "V": 9.94322590486263e-07,
+            "F": 0.00010862269118661061,
+            "Q": 1.68637527053761e-07
+          },
+          "image_sha256": "f795a7effb3956d1c510612178930eba62794c08f15d4520f265b2f95fe632f3",
+          "csv_sha256": "e2a058b1fe9c3efca54a63a89240e735314940495b5d64de3b779c8918b192dd"
+        },
+        {
+          "image": "example_02.png",
+          "csv": "example_02.csv",
+          "test_row_zero_based": 18122,
+          "dataset_label": "S",
+          "model_on_original_csv": "S",
+          "model_on_uploaded_image": "S",
+          "original_model_scores": {
+            "N": 0.005197283811867237,
+            "S": 0.994802713394165,
+            "V": 9.932326072714659e-09,
+            "F": 8.969780473933042e-11,
+            "Q": 6.717216116669533e-09
+          },
+          "image_model_scores": {
+            "N": 0.009493807330727577,
+            "S": 0.990506112575531,
+            "V": 7.400431911719352e-08,
+            "F": 7.824221825991629e-10,
+            "Q": 4.178234647156387e-08
+          },
+          "image_sha256": "725b07a453b4def00160d1002cfa487dc2f657b591ce512cf9c0b414f005e516",
+          "csv_sha256": "b88868d2e025a4cf498505abd1b86c480eb0b9fc661fbcdf313d0357098840f9"
+        },
+        {
+          "image": "example_03.png",
+          "csv": "example_03.csv",
+          "test_row_zero_based": 18676,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 8.596206839683873e-07,
+            "S": 1.6713067452656105e-05,
+            "V": 0.9999812841415405,
+            "F": 3.1665805533265257e-09,
+            "Q": 1.2177902135590557e-06
+          },
+          "image_model_scores": {
+            "N": 1.099857740882726e-06,
+            "S": 2.0276098439353518e-05,
+            "V": 0.9999767541885376,
+            "F": 4.803195619018652e-09,
+            "Q": 1.8900761915574549e-06
+          },
+          "image_sha256": "56882cc79615ea4532549194bc0ce413ca77e512c1e3b84ea496939f93cd63b6",
+          "csv_sha256": "f31097929c28a3791f94795cb06cdf0283c2a824cf1729fb2e7f64b85b7e0bc1"
+        },
+        {
+          "image": "example_04.png",
+          "csv": "example_04.csv",
+          "test_row_zero_based": 20122,
+          "dataset_label": "F",
+          "model_on_original_csv": "F",
+          "model_on_uploaded_image": "F",
+          "original_model_scores": {
+            "N": 0.0003203495580237359,
+            "S": 3.4101617529813666e-06,
+            "V": 0.0015459142159670591,
+            "F": 0.998129665851593,
+            "Q": 6.013319762132596e-07
+          },
+          "image_model_scores": {
+            "N": 0.00025075057055801153,
+            "S": 2.5632093638705555e-06,
+            "V": 0.0017468896694481373,
+            "F": 0.9979992508888245,
+            "Q": 4.792403274223034e-07
+          },
+          "image_sha256": "a965c2a130d4be156845f8a5d1965c55bfd2553b615cfd7d68eb27328bcf99e3",
+          "csv_sha256": "1e90df554243bd4ede31632112e53abb3d4049619ce209ddb4929e4fd0aea061"
+        },
+        {
+          "image": "example_05.png",
+          "csv": "example_05.csv",
+          "test_row_zero_based": 20286,
+          "dataset_label": "Q",
+          "model_on_original_csv": "Q",
+          "model_on_uploaded_image": "Q",
+          "original_model_scores": {
+            "N": 1.5495013940380886e-05,
+            "S": 9.528318514639977e-06,
+            "V": 5.041240365244448e-05,
+            "F": 3.5561324551736107e-08,
+            "Q": 0.9999245405197144
+          },
+          "image_model_scores": {
+            "N": 7.072460721246898e-05,
+            "S": 9.456843690713868e-05,
+            "V": 0.0002528102486394346,
+            "F": 4.403939044550498e-07,
+            "Q": 0.9995813965797424
+          },
+          "image_sha256": "cdf4f43f91c512a1c93a77b200915e31db4942ad7987e65222ada44d9e612fda",
+          "csv_sha256": "e66fe93a821b2a1a42a4fa9b460dd6be1ab4e810068ee154a97112b72898a245"
+        },
+        {
+          "image": "example_06.png",
+          "csv": "example_06.csv",
+          "test_row_zero_based": 18674,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 3.3182564038725104e-06,
+            "S": 1.1116404493805021e-05,
+            "V": 0.9999834299087524,
+            "F": 1.957272843355895e-06,
+            "Q": 1.9088089686647436e-07
+          },
+          "image_model_scores": {
+            "N": 2.9518353130697506e-06,
+            "S": 9.917624993249774e-06,
+            "V": 0.9999849796295166,
+            "F": 2.02004230231978e-06,
+            "Q": 2.0173189341221587e-07
+          },
+          "image_sha256": "62c41d24eb6487c44c4affcc1d41429238e423c94995e151b8234db2ae9ebf8a",
+          "csv_sha256": "987497d4f606d977ee179a9ca9aa54f32a9d8f99f1d9c384a8383951e68042e4"
+        }
+      ]
+    },
+    {
+      "model_architecture": "resnet1d",
+      "model_checkpoint": "models/deep/resnet1d_tuned_mps_seed42/resnet1d.pt",
+      "checkpoint_sha256": "8ffe952adc3f799dbaffbc62a8cdbe8f405538cb585e0bf92c1d8c84e03af6eb",
+      "checkpoint_epoch": 33,
+      "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+      "examples": [
+        {
+          "image": "example_01.png",
+          "csv": "example_01.csv",
+          "test_row_zero_based": 0,
+          "dataset_label": "N",
+          "model_on_original_csv": "N",
+          "model_on_uploaded_image": "N",
+          "original_model_scores": {
+            "N": 0.9999948740005493,
+            "S": 7.871717002672085e-07,
+            "V": 2.816049573084456e-06,
+            "F": 1.4238119092624402e-06,
+            "Q": 4.968183731079989e-08
+          },
+          "image_model_scores": {
+            "N": 0.9999964237213135,
+            "S": 4.1535923855917645e-07,
+            "V": 1.1254943501626258e-06,
+            "F": 2.0354837033664808e-06,
+            "Q": 2.5622542310088647e-08
+          },
+          "image_sha256": "f795a7effb3956d1c510612178930eba62794c08f15d4520f265b2f95fe632f3",
+          "csv_sha256": "e2a058b1fe9c3efca54a63a89240e735314940495b5d64de3b779c8918b192dd"
+        },
+        {
+          "image": "example_02.png",
+          "csv": "example_02.csv",
+          "test_row_zero_based": 18122,
+          "dataset_label": "S",
+          "model_on_original_csv": "S",
+          "model_on_uploaded_image": "S",
+          "original_model_scores": {
+            "N": 0.0017715941648930311,
+            "S": 0.9982282519340515,
+            "V": 1.0738146016819883e-07,
+            "F": 2.351550898449517e-10,
+            "Q": 1.305904007153913e-08
+          },
+          "image_model_scores": {
+            "N": 0.0012772734044119716,
+            "S": 0.9987226128578186,
+            "V": 9.447929727457449e-08,
+            "F": 6.880755409888195e-10,
+            "Q": 2.2738088745200002e-08
+          },
+          "image_sha256": "725b07a453b4def00160d1002cfa487dc2f657b591ce512cf9c0b414f005e516",
+          "csv_sha256": "b88868d2e025a4cf498505abd1b86c480eb0b9fc661fbcdf313d0357098840f9"
+        },
+        {
+          "image": "example_03.png",
+          "csv": "example_03.csv",
+          "test_row_zero_based": 18676,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 1.8017315417395707e-09,
+            "S": 6.0356004638606464e-09,
+            "V": 1.0,
+            "F": 9.823311053480666e-10,
+            "Q": 2.6234547867431957e-09
+          },
+          "image_model_scores": {
+            "N": 1.0138867523323825e-09,
+            "S": 2.2448287673171308e-09,
+            "V": 1.0,
+            "F": 8.282982633112113e-10,
+            "Q": 1.7101909888239675e-09
+          },
+          "image_sha256": "56882cc79615ea4532549194bc0ce413ca77e512c1e3b84ea496939f93cd63b6",
+          "csv_sha256": "f31097929c28a3791f94795cb06cdf0283c2a824cf1729fb2e7f64b85b7e0bc1"
+        },
+        {
+          "image": "example_04.png",
+          "csv": "example_04.csv",
+          "test_row_zero_based": 20122,
+          "dataset_label": "F",
+          "model_on_original_csv": "F",
+          "model_on_uploaded_image": "F",
+          "original_model_scores": {
+            "N": 2.36166815739125e-05,
+            "S": 7.798661272317986e-09,
+            "V": 8.474855349049903e-06,
+            "F": 0.9999672174453735,
+            "Q": 7.09356072547962e-07
+          },
+          "image_model_scores": {
+            "N": 2.6025869374279864e-05,
+            "S": 1.093830803711171e-08,
+            "V": 8.686876753927208e-06,
+            "F": 0.9999645948410034,
+            "Q": 6.913530228302989e-07
+          },
+          "image_sha256": "a965c2a130d4be156845f8a5d1965c55bfd2553b615cfd7d68eb27328bcf99e3",
+          "csv_sha256": "1e90df554243bd4ede31632112e53abb3d4049619ce209ddb4929e4fd0aea061"
+        },
+        {
+          "image": "example_05.png",
+          "csv": "example_05.csv",
+          "test_row_zero_based": 20286,
+          "dataset_label": "Q",
+          "model_on_original_csv": "Q",
+          "model_on_uploaded_image": "Q",
+          "original_model_scores": {
+            "N": 2.5555991669534706e-06,
+            "S": 1.0941164418909466e-07,
+            "V": 3.0380228963622358e-06,
+            "F": 2.985635916274987e-08,
+            "Q": 0.9999943971633911
+          },
+          "image_model_scores": {
+            "N": 2.7768198833655333e-06,
+            "S": 9.712201745060156e-07,
+            "V": 1.09879410956637e-05,
+            "F": 9.543711598780646e-08,
+            "Q": 0.9999852180480957
+          },
+          "image_sha256": "cdf4f43f91c512a1c93a77b200915e31db4942ad7987e65222ada44d9e612fda",
+          "csv_sha256": "e66fe93a821b2a1a42a4fa9b460dd6be1ab4e810068ee154a97112b72898a245"
+        },
+        {
+          "image": "example_06.png",
+          "csv": "example_06.csv",
+          "test_row_zero_based": 18674,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 2.4391261831624433e-05,
+            "S": 8.732222340768203e-07,
+            "V": 0.9999740123748779,
+            "F": 3.5546858612178767e-07,
+            "Q": 3.447932783728902e-07
+          },
+          "image_model_scores": {
+            "N": 1.1124487173219677e-05,
+            "S": 7.296963531189249e-07,
+            "V": 0.9999873638153076,
+            "F": 4.314118768888875e-07,
+            "Q": 2.9167995307943784e-07
+          },
+          "image_sha256": "62c41d24eb6487c44c4affcc1d41429238e423c94995e151b8234db2ae9ebf8a",
+          "csv_sha256": "987497d4f606d977ee179a9ca9aa54f32a9d8f99f1d9c384a8383951e68042e4"
+        }
+      ]
+    },
+    {
+      "model_architecture": "se_resnet1d",
+      "model_checkpoint": "models/deep/se_resnet1d_b32_seed42/se_resnet1d.pt",
+      "checkpoint_sha256": "b7b2c92a8e34088a919fa1722cfa9ee64f800492924d920b8e322d7862642af6",
+      "checkpoint_epoch": 50,
+      "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31",
+      "examples": [
+        {
+          "image": "example_01.png",
+          "csv": "example_01.csv",
+          "test_row_zero_based": 0,
+          "dataset_label": "N",
+          "model_on_original_csv": "N",
+          "model_on_uploaded_image": "N",
+          "original_model_scores": {
+            "N": 1.0,
+            "S": 1.8731933051126942e-13,
+            "V": 4.06170641765701e-16,
+            "F": 1.4433458768448038e-12,
+            "Q": 2.8416909294691917e-15
+          },
+          "image_model_scores": {
+            "N": 1.0,
+            "S": 4.1409675574600666e-14,
+            "V": 1.7437090397092971e-16,
+            "F": 6.826992313482827e-13,
+            "Q": 1.0012787057404925e-15
+          },
+          "image_sha256": "f795a7effb3956d1c510612178930eba62794c08f15d4520f265b2f95fe632f3",
+          "csv_sha256": "e2a058b1fe9c3efca54a63a89240e735314940495b5d64de3b779c8918b192dd"
+        },
+        {
+          "image": "example_02.png",
+          "csv": "example_02.csv",
+          "test_row_zero_based": 18122,
+          "dataset_label": "S",
+          "model_on_original_csv": "S",
+          "model_on_uploaded_image": "S",
+          "original_model_scores": {
+            "N": 2.9423131309158634e-07,
+            "S": 0.9999997615814209,
+            "V": 1.5604114137965364e-12,
+            "F": 1.3870817573691501e-14,
+            "Q": 5.01972703854936e-13
+          },
+          "image_model_scores": {
+            "N": 1.320076989941299e-07,
+            "S": 0.9999998807907104,
+            "V": 1.963633465898451e-12,
+            "F": 8.05284217943441e-15,
+            "Q": 2.0276464426753626e-13
+          },
+          "image_sha256": "725b07a453b4def00160d1002cfa487dc2f657b591ce512cf9c0b414f005e516",
+          "csv_sha256": "b88868d2e025a4cf498505abd1b86c480eb0b9fc661fbcdf313d0357098840f9"
+        },
+        {
+          "image": "example_03.png",
+          "csv": "example_03.csv",
+          "test_row_zero_based": 18676,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 6.655067393435826e-14,
+            "S": 1.3890398010816705e-16,
+            "V": 1.0,
+            "F": 2.2695143290715758e-13,
+            "Q": 3.5527793767934723e-16
+          },
+          "image_model_scores": {
+            "N": 3.156296499661447e-14,
+            "S": 1.0044879679938512e-16,
+            "V": 1.0,
+            "F": 1.6471513823029804e-13,
+            "Q": 1.8566784856290932e-16
+          },
+          "image_sha256": "56882cc79615ea4532549194bc0ce413ca77e512c1e3b84ea496939f93cd63b6",
+          "csv_sha256": "f31097929c28a3791f94795cb06cdf0283c2a824cf1729fb2e7f64b85b7e0bc1"
+        },
+        {
+          "image": "example_04.png",
+          "csv": "example_04.csv",
+          "test_row_zero_based": 20122,
+          "dataset_label": "F",
+          "model_on_original_csv": "F",
+          "model_on_uploaded_image": "F",
+          "original_model_scores": {
+            "N": 7.472015894904871e-09,
+            "S": 7.687176706145968e-17,
+            "V": 1.8907552606917122e-11,
+            "F": 1.0,
+            "Q": 6.718700410079083e-17
+          },
+          "image_model_scores": {
+            "N": 3.9692964470816605e-09,
+            "S": 7.41375380902779e-17,
+            "V": 2.912950089473121e-11,
+            "F": 1.0,
+            "Q": 5.2101813840057216e-17
+          },
+          "image_sha256": "a965c2a130d4be156845f8a5d1965c55bfd2553b615cfd7d68eb27328bcf99e3",
+          "csv_sha256": "1e90df554243bd4ede31632112e53abb3d4049619ce209ddb4929e4fd0aea061"
+        },
+        {
+          "image": "example_05.png",
+          "csv": "example_05.csv",
+          "test_row_zero_based": 20286,
+          "dataset_label": "Q",
+          "model_on_original_csv": "Q",
+          "model_on_uploaded_image": "Q",
+          "original_model_scores": {
+            "N": 2.075157157221952e-09,
+            "S": 2.3214979268906984e-15,
+            "V": 8.821508107326181e-11,
+            "F": 3.3051162736136245e-17,
+            "Q": 1.0
+          },
+          "image_model_scores": {
+            "N": 2.1913890702052186e-09,
+            "S": 1.0063683149623068e-14,
+            "V": 4.227299066350554e-10,
+            "F": 1.087611347749305e-16,
+            "Q": 1.0
+          },
+          "image_sha256": "cdf4f43f91c512a1c93a77b200915e31db4942ad7987e65222ada44d9e612fda",
+          "csv_sha256": "e66fe93a821b2a1a42a4fa9b460dd6be1ab4e810068ee154a97112b72898a245"
+        },
+        {
+          "image": "example_06.png",
+          "csv": "example_06.csv",
+          "test_row_zero_based": 18674,
+          "dataset_label": "V",
+          "model_on_original_csv": "V",
+          "model_on_uploaded_image": "V",
+          "original_model_scores": {
+            "N": 5.8122732321530535e-11,
+            "S": 4.778911607530769e-15,
+            "V": 1.0,
+            "F": 1.322191705080411e-12,
+            "Q": 8.340954507212329e-15
+          },
+          "image_model_scores": {
+            "N": 1.4213653691530492e-11,
+            "S": 1.2546973051527047e-15,
+            "V": 1.0,
+            "F": 3.450373667335249e-13,
+            "Q": 1.0980295618329573e-15
+          },
+          "image_sha256": "62c41d24eb6487c44c4affcc1d41429238e423c94995e151b8234db2ae9ebf8a",
+          "csv_sha256": "987497d4f606d977ee179a9ca9aa54f32a9d8f99f1d9c384a8383951e68042e4"
+        }
+      ]
+    }
+  ],
+  "checkpoint_epoch": 50,
+  "dataset_sha256": "7b8b62a6b9292af2b97f1dcd7a101f984ef2e893e36a738b38843d919848ec31"
+}

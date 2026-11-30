@@ -1,0 +1,5 @@
+# Additional document-building dependencies; install with the project environment.
+python-docx==1.2.0
+python-pptx==1.0.2
+reportlab==5.1.2
+pymupdf==2.2

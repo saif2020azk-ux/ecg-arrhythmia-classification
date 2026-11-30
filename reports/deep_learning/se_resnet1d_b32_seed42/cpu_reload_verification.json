@@ -1,0 +1,7 @@
+{
+  "cpu_argmax_matches_mps": true,
+  "maximum_probability_difference": 7.033348083496094e-06,
+  "accuracy": 0.9889783564616527,
+  "macro_f1": 0.9412701244451972,
+  "checkpoint_sha256": "b7b2c92a8e34088a919fa1722cfa9ee64f800492924d920b8e322d7862642af6"
+}
