@@ -10,9 +10,13 @@
   "source_and_evidence_consistency": "passed",
   "archive_integrity": "passed",
   "artifact_sha256": {
-    "ECG_Milestone4_Report.pdf": "054f2c1a703679cad6a7ebe934c94c6c85552b58c963f65aef72697333f4e4c2",
-    "ECG_Milestone4_Report.docx": "8930ba8b477f7fdba7608b4b38f91f55b3a362b44662f3b7c704b07e70b67111",
-    "ECG_Milestone4_Presentation.pptx": "97fb3bad0048a12e323f03f5de41673681f03e5ac091e9a609ce587ce14c583c",
-    "ECG_Milestone4_Presentation.pdf": "bc198cc1a34b8c9e0b7cb56e9155c4890ab057e1f40267eec5ec028a13abad8f"
-  }
+    "ECG_Milestone4_Report.pdf": "be71756719d9caf59be2090328f0cbd6f2ef591f1693a5a813890d6bb82a4539",
+    "ECG_Milestone4_Report.docx": "186afc1316d85abd0595966e3c86d5bcf7b6cec706cd4b72e13ccb01213f17c4",
+    "ECG_Milestone4_Presentation.pptx": "7c828da9233cb01b6dada215c27e28fa93956618d630a0bc7d02f24c64c18f54",
+    "ECG_Milestone4_Presentation.pdf": "4008ce12a76365ac2d0a56c6bde0f3645e11e2f1eab39913d2dd9206b31f2109"
+  },
+  "repository_url": "https://github.com/saif2020azk-ux/ecg-arrhythmia-classification",
+  "repository_hyperlinks": "verified in PDF and DOCX",
+  "document_revision": "Clearer report prose, presentation wording and speaking notes; numerical evidence preserved",
+  "slide_bounds": "passed"
 }

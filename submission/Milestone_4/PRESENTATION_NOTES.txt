@@ -1,34 +1,36 @@
 MILESTONE 4 — PRESENTATION AND DEMONSTRATION NOTES
 
+Use these notes as prompts and rehearse in your own words.
+
 SLIDE 1 — Project overview
-My project classifies prepared ECG heartbeat waveforms into five dataset categories. I developed the data pipeline, trained and compared models, added calibration, and integrated the local application. The active model is a custom 1D residual network with SE attention.
+Good morning. This project takes a prepared ECG heartbeat and predicts one of five dataset categories. It began with a basic CNN, and the final version uses a 1D residual network with SE attention. I will explain how the model works, what improved, and what the image tests still struggle with.
 
-SLIDE 2 — Task boundaries
-N is a dataset grouping, not a declaration that a patient is healthy. S is supraventricular ectopic, V ventricular ectopic, F fusion, and Q unclassifiable/paced. A full ECG diagnosis is a broader task.
+SLIDE 2 — Input and output
+The diagram shows two routes into the same model. A CSV already contains waveform values. An image first needs to be converted into a waveform. The classifier receives 187 normalized values for one heartbeat and returns scores for N, S, V, F and Q. N is a dataset group; it does not establish patient health. Q is also a learned group. Uncertain results have a separate review warning.
 
-SLIDE 3 — Data protocol
-There are 70,043 training, 17,511 validation and 21,892 supplied test beats, with 187 features per beat. Saved indices make comparisons consistent. Patient IDs are unavailable. The test set was inspected before, so I do not call it a pristine holdout.
+SLIDE 3 — Data and split
+Each row represents one heartbeat. There are 70,043 training beats, 17,511 validation beats and 21,892 test beats. Training updates the weights, validation helps select the model, and testing measures the selected model. The same saved rows are used in the comparisons. The CSVs have no patient IDs, and the test set was inspected earlier, so I cannot claim an untouched or patient-separated test.
 
-SLIDE 4 — Architecture
-The stem uses 32 channels, followed by residual blocks with 32, 64 and 128 channels. SE gates reweight channels. Four temporal pooling bins preserve coarse position information, followed by a 64-unit dense layer and five logits. There are 214,433 parameters. This is not standard image ResNet-18 or a novel attention algorithm.
+SLIDE 4 — How the model works
+Convolutional layers learn waveform features. A residual shortcut carries an earlier representation forward and adds it to the block’s learned transformation. SE learns how much to scale each feature channel. These channels are internal representations, not ECG leads. The three blocks use 32, 64 and 128 channels. Four temporal summaries per channel feed a 64-unit dense layer and five outputs. The model has 214,433 learned weights and biases and was trained from scratch.
 
-SLIDE 5 — Training
-The selected configuration uses AdamW, square-root class weighting, cosine learning-rate decay, dropout 0.1, batch 256, seed 42 and 50 epochs. Validation macro F1 selected epoch 50 and width 32. The comparison changes several factors, so it is not an isolated attention ablation.
+SLIDE 5 — How training works
+AdamW updates the weights after each batch of 256 heartbeats. Class weights give rare categories more influence on the loss. A cosine schedule gradually reduces the learning rate. One epoch is a complete pass through the training data. The selected run completed 50 epochs, and epoch 50 had the best validation macro F1. Starting widths of 16 and 32 were compared, and 32 was selected. Several settings changed together, so I cannot give attention alone the credit for the improvement.
 
-SLIDE 6 — Results
-The existing test benchmark improves from 95.91% accuracy and 0.8223 macro F1 for the original CNN to 98.79% and 0.9312 for the active SE model. Macro precision is 94.35% and macro recall 92.00%. These values describe prepared signals, not photographs.
+SLIDE 6 — Comparing the results
+The original CNN reached 95.91% accuracy and 0.8223 macro F1. The final SE ResNet reaches 98.79% and 0.9312 on the same existing test beats. Macro F1 gives each class equal weight, which matters because N is much more common than F. Macro precision is 94.35% and macro recall is 92.00%. This table measures prepared signals; image performance needs its own evaluation.
 
-SLIDE 7 — Errors
-S and F remain weaker than other categories, with test F1 values of 0.8612 and 0.8411. Macro F1 gives each class equal weight, preventing dominant N beats from hiding minority errors. More subject-separated data and multiple seeds are needed.
+SLIDE 7 — Reading the errors
+In this confusion matrix, rows are the reference categories and columns are predictions. Correct predictions lie on the diagonal. S and F are still harder: their test F1 scores are 0.8612 and 0.8411. There are only 162 F test beats. I would next check whether these results hold across different patients, more training seeds and a new external test.
 
-SLIDE 8 — Confidence
-The model score is per-beat support, not overall accuracy or the chance of a patient having a disease. Temperature scaling changes score magnitudes, not the winning class. The ambiguous built-in S example is flagged for review rather than shown as a confident success. Photo calibration is unverified.
+SLIDE 8 — Understanding a score
+This example has the dataset label S, but its scores are S 43.6% and V 39.7%. The alternatives are close, so the app asks for review. Temperature scaling makes scores better match observed correctness; it leaves the winning category unchanged. The review rule uses a top score below 80% or a top-two gap below 20 percentage points. It cannot catch every mistake, and calibration has not been verified on patient photos.
 
-SLIDE 9 — External images
-Examples 01–06 are generated dataset plots. Examples 07–10 come from published ECG image files, with original files, licences, crop coordinates and hashes retained. They are crop-assisted tests; source recording conditions are not beat-level labels. I report extraction and predictions, and do not invent image accuracy or F1.
+SLIDE 9 — Published ECG images
+Examples 01–06 are plots of dataset signals. Examples 07–10 are crops from published PhysioNet ECG images. Their sources and preparation are documented. Together they yield 34 windows and 10 review flags. The table keeps the mixed results visible: the paced source gives two N predictions. Source descriptions are recording conditions, not labels for every extracted beat, so I do not calculate image accuracy or F1 from these four files.
 
-SLIDE 10 — Demonstration and conclusion
-Start with a prepared CSV, then upload external images using ECG image. Inspect the extracted waveform and review flags; download the results. My next priorities are an independently labeled image cohort and patient-separated model evaluation. The project is for educational research, not clinical diagnosis.
+SLIDE 10 — Demonstration and next steps
+For the demonstration, I will upload a CSV and then an external image, inspect the waveform and scores, and show the exported results. The work brings together data preparation, model experiments, calibration, image conversion and the interface. My next priorities are patient-separated testing and an independently labeled image set. The current application is an educational prototype and has not been validated for clinical use.
 
 LIVE COMMAND
 .venv/bin/python -m streamlit run app.py

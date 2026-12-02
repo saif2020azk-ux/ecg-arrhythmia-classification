@@ -1,6 +1,7 @@
 {
   "title": "ECG Heartbeat Classification Using a One-Dimensional Residual Network with Channel Attention",
-  "abstract": "This project implements a five-category electrocardiogram heartbeat classifier and a local signal-analysis application. The prepared dataset contains 109,446 beats, each represented by 187 normalized samples. A fixed beat-level split supplies 70,043 training, 17,511 validation, and 21,892 test examples. The active architecture combines one-dimensional residual blocks, squeeze-and-excitation channel gates, and temporal-bin pooling, with 214,433 trainable parameters. Training uses square-root inverse-frequency class weights, AdamW, and a cosine learning-rate schedule. The selected checkpoint achieves 98.79% accuracy and 0.9312 macro F1 on the existing prepared-signal test benchmark, compared with 95.91% and 0.8223 for the original CNN. Temperature scaling improves score reliability without changing predicted classes. The application supports prepared CSVs and experimental image digitization, with explicit review flags for ambiguous outputs. Four externally sourced ECG images extend testing beyond locally rendered plots. These are crop-assisted extraction checks, not a labeled photograph benchmark. Missing patient identifiers, prior test inspection, one training seed, and unverified image-domain calibration limit generalization claims. The contribution is an integrated and traceable educational prototype.",
+  "repository_url": "https://github.com/saif2020azk-ux/ecg-arrhythmia-classification",
+  "abstract": "This project studies how a deep learning model can classify a prepared electrocardiogram heartbeat into five dataset categories. It also provides an application for viewing signals and testing predictions. The dataset contains 109,446 heartbeats, each represented by 187 normalized values. A basic one-dimensional convolutional neural network was used as the starting point. The final model combines residual connections with squeeze-and-excitation channel attention and has 214,433 trainable parameters. On the existing 21,892-beat test benchmark, accuracy improved from 95.91% to 98.79% and macro F1 from 0.8223 to 0.9312. Temperature scaling made the scores better match observed correctness without changing predicted classes. The application accepts CSV signals and experimental image input, and flags uncertain results for review. Four published ECG images were also tested after documented preparation. Their mixed predictions show that image processing still needs work. These images lack beat-level reference labels, so image accuracy and F1 are not reported. The results support an educational prototype; performance on unseen patients and real-world photographs remains unverified.",
   "keywords": "electrocardiogram; heartbeat classification; residual learning; channel attention; calibration; ECG digitization",
   "sections": [
     {
@@ -8,11 +9,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "An electrocardiogram (ECG) represents cardiac electrical activity. This project addresses heartbeat categorization: given one prepared waveform, predict one of five dataset groups. The task differs from diagnosing a patient or interpreting all findings in a complete twelve-lead examination. The MIT-BIH Arrhythmia Database supplies the foundational recording resource [1]."
+          "text": "An electrocardiogram (ECG) records the electrical activity of the heart. This project focuses on one specific task: assigning a prepared heartbeat waveform to one of five labeled groups. The recordings underlying the prepared dataset come from the MIT-BIH Arrhythmia Database [1]. A heartbeat category describes the model\u2019s output for that waveform; a complete clinical interpretation requires more information than this system uses."
         },
         {
           "type": "p",
-          "text": "The original system used a one-dimensional convolutional neural network (CNN). Development focused on better minority-category performance, transparent confidence reporting, and a practical upload interface. The final system uses a residual model with channel attention; historical models remain comparison artifacts. The objectives are to improve measured accuracy and macro F1 on the existing protocol, preserve reproducibility, and expose the additional difficulties of extracting signals from independently sourced images. Fig. 1 shows the workflow."
+          "text": "The project began with a basic one-dimensional convolutional neural network (CNN). The main goals were to improve its accuracy and macro F1, make its predictions easier to inspect, and provide an application that could accept both numerical signals and ECG images. The final version uses a residual network with channel attention. Earlier results are kept so that the improvement can be checked against the same test data. Fig. 1 shows how the two input routes reach the classifier."
         },
         {
           "type": "figure",
@@ -25,11 +26,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Kachuee, Fazeli, and Sarrafzadeh investigated deep representations for ECG heartbeat classification [2]. Their work provides context for learning from short prepared sequences. This project does not reproduce their entire protocol or directly compare published accuracy across different splits. All reported project metrics are read from locally saved experiment artifacts."
+          "text": "Kachuee, Fazeli, and Sarrafzadeh showed how deep representations can be learned from prepared ECG heartbeat sequences [2]. Their work provides background for this project\u2019s waveform-based approach. However, the data splits and complete experimental settings are not reproduced here. The comparisons in this report therefore use the project\u2019s own saved runs, where the same heartbeat rows are available for each reported model."
         },
         {
           "type": "p",
-          "text": "Residual learning uses shortcuts across learned transformations [3]. Squeeze-and-excitation (SE) blocks learn channel-wise gates from globally aggregated features [4]. Here, these established methods are adapted to a short one-dimensional input. The network is a custom residual CNN, not standard image ResNet-18 and not a newly invented learning algorithm. AdamW supplies decoupled weight decay [5]. Scalar temperature scaling is used for post-training score calibration [6]. The engineering contribution combines these methods with controlled split reuse and an auditable application."
+          "text": "The architecture brings together two established ideas. Residual connections let a block add its learned transformation to a shortcut representation [3]. Squeeze-and-excitation (SE) learns how much weight to give each feature channel [4]. The project adapts these ideas to short one-dimensional ECG inputs. AdamW is used for training [5], and temperature scaling adjusts the output scores after training [6]. The contribution is the implementation, comparison, and integration of these methods into a working application, rather than the invention of a new residual or attention algorithm."
         }
       ]
     },
@@ -42,11 +43,11 @@
         },
         {
           "type": "p",
-          "text": "The local prepared MIT-BIH-derived archive contains 109,446 rows of 187 finite amplitudes normalized to [0, 1]. The supplied training partition contains 87,554 beats. Stratified splitting produces 70,043 optimization and 17,511 validation beats; the supplied test partition contains 21,892 beats. Table I records support. No category label is included among the model features."
+          "text": "The prepared dataset contains 109,446 heartbeats. Each row has 187 finite amplitude values normalized to [0, 1], with its category stored separately. The supplied training file contains 87,554 beats. A stratified split divides these into 70,043 training and 17,511 validation beats, while the supplied test file contains 21,892 beats. Table I lists the class counts. Only the waveform values enter the classifier; the category label is used to train or check the prediction."
         },
         {
           "type": "p",
-          "text": "The fixed output order is N, S, V, F, and Q: normal-category group, supraventricular ectopic, ventricular ectopic, fusion, and unclassifiable/paced grouping. N is broader than a claim of normal patient health; in the grouping used by the project, bundle-branch-block beats can belong to N. Q is a learned category rather than a general image-quality or uncertainty detector."
+          "text": "The output order is N, S, V, F, and Q: normal-category group, supraventricular ectopic, ventricular ectopic, fusion, and unclassifiable/paced. These names follow the dataset grouping. N can include bundle-branch-block beats and does not establish that a patient is healthy. Q includes particular labeled beat types; the application reports uncertainty separately rather than treating Q as a general warning about poor image quality."
         },
         {
           "type": "table",
@@ -58,11 +59,11 @@
         },
         {
           "type": "p",
-          "text": "Model runs reuse identical saved training and validation indices after checking the dataset SHA-256 digest. Training rows update weights; validation macro F1 selects checkpoints and compares prespecified configurations. The selected model is frozen before its separately recorded test evaluation. However, the supplied test benchmark has been inspected in earlier project experiments and demonstrations and is not a pristine final holdout."
+          "text": "Each model uses the same saved training and validation rows. A SHA-256 file hash checks that the dataset has not changed. Training examples update the weights, while validation macro F1 is used to choose configurations and save the best checkpoint. The selected checkpoint is then held fixed for test evaluation. The test set had already been examined during earlier project work, so it cannot be treated as a completely untouched final test. Patient identifiers are also missing from the CSVs, which prevents a reliable check that patients are separate across the partitions."
         },
         {
           "type": "p",
-          "text": "Accuracy is the fraction of correctly classified beats. Per-class precision measures correct predictions among predictions of that class; recall measures recovered beats among reference beats of that class. F1 is 2PR/(P+R), with zero assigned when the denominator is zero. Macro F1 averages the five class F1 values equally, making errors in rare classes visible despite the dominance of N. The CSVs lack patient identifiers, so beat-level stratification does not establish unseen-patient performance."
+          "text": "Accuracy counts the fraction of correct predictions across all beats. For one class, precision asks how many predictions of that class are correct, and recall asks how many of its reference beats are found. Their F1 score is 2PR/(P+R), with zero used when the denominator is zero. Macro F1 averages the five class F1 scores equally. This is useful here because N is common and F is rare: a model can have high accuracy while still missing many minority-class beats."
         }
       ]
     },
@@ -75,7 +76,7 @@
         },
         {
           "type": "p",
-          "text": "The model accepts tensors shaped (batch, 1, 187). A kernel-7 convolution with batch normalization and ReLU produces 32 channels. Three residual blocks use 32, 64, and 128 channels; each has two kernel-5 convolutions. The last two blocks downsample with stride two. A projection shortcut matches dimensions when needed. SE gates reweight channels before residual addition. Four adaptive temporal-bin means preserve coarse position information; the resulting 512 features pass through a 64-unit dense layer, ReLU, dropout 0.1, and five output logits. The model contains 214,433 trainable parameters (Fig. 2)."
+          "text": "The model receives one channel of 187 values per heartbeat. Its first convolution uses a kernel of seven samples and produces 32 feature channels, followed by batch normalization and ReLU. Three residual blocks then use 32, 64, and 128 channels, with two kernel-five convolutions in each block. The last two blocks downsample the sequence with stride two. SE gates scale the feature channels before shortcut addition; a projection matches the shortcut dimensions when needed. Four temporal pooling bins summarize the final features while keeping their broad position in the signal. The resulting 512 values pass through a 64-unit dense layer, ReLU, dropout of 0.1, and a five-output layer. The model has 214,433 trainable parameters (Fig. 2)."
         },
         {
           "type": "figure",
@@ -87,7 +88,7 @@
         },
         {
           "type": "p",
-          "text": "The selected run uses seed 42, batch size 256, and square-root inverse-frequency class weights calculated only from training labels. AdamW starts at learning rate 0.001 with weight decay 0.0001. Cosine scheduling decays toward 0.00001; the gradient norm is clipped at 5. The budget is 50 epochs with early-stopping patience 15. Training completed all 50 epochs on Apple MPS and selected epoch 50 by validation macro F1. Widths 16 and 32 were compared under the saved validation protocol; width 32 was selected before test evaluation. This combined configuration comparison does not isolate the causal benefit of attention."
+          "text": "Training uses AdamW with an initial learning rate of 0.001 and weight decay of 0.0001. A cosine schedule gradually lowers the learning rate toward 0.00001. Batch size is 256 and the random seed is 42. Class weights are calculated from training counts using square-root inverse-frequency weighting, so rare classes have more influence on the loss. Gradient norms are clipped at 5. The run allows 50 epochs and would stop after 15 epochs without validation improvement. It completed all 50 epochs on Apple MPS, with epoch 50 giving the best validation macro F1. Starting widths of 16 and 32 channels were compared, and width 32 was selected. Since architecture and training settings changed together, this comparison does not isolate the effect of attention alone."
         },
         {
           "type": "h2",
@@ -95,11 +96,11 @@
         },
         {
           "type": "p",
-          "text": "Scores are computed as softmax(z/T), where z denotes the logits and T = 2.8541. The scalar temperature minimizes negative log likelihood on 8,755 stratified validation rows; the other 8,756 rows provide a reliability audit. Both partitions previously contributed to checkpoint selection and therefore are not independent final holdouts. Positive scalar temperature preserves the largest-logit class. On the existing test benchmark, negative log likelihood decreases from 0.0998 to 0.0479, Brier score from 0.0216 to 0.0199, and 15-bin expected calibration error from 0.00947 to 0.00156. Accuracy and F1 remain unchanged. Image-derived scores have not been calibrated on a photograph cohort."
+          "text": "A high model score can still be misleading, so the final version uses temperature scaling. Scores are calculated as softmax(z/T), where z is the output-logit vector and T is 2.8541. The temperature is fitted by minimizing negative log likelihood on 8,755 stratified validation examples; the other 8,756 examples are used to check reliability. Both groups had already been involved in checkpoint selection, which limits how independently this check can be interpreted. On the existing test benchmark, negative log likelihood fell from 0.0998 to 0.0479, Brier score from 0.0216 to 0.0199, and 15-bin expected calibration error from 0.00947 to 0.00156. Class predictions, accuracy, and F1 did not change. This calibration has not been validated on photographs."
         },
         {
           "type": "p",
-          "text": "The application flags a prediction for review when its largest score is below 80% or the gap between the two highest scores is below 20 percentage points. These are research display rules, not medical decision thresholds. Flagged cases remain in the accuracy denominator; the app displays the leading alternatives rather than converting uncertainty into a Q prediction."
+          "text": "The application asks for review when the highest score is below 80% or the two leading scores are less than 20 percentage points apart. These rules make ambiguous outputs easier to notice. They are research settings rather than clinical thresholds, and they do not identify every wrong prediction. Flagged beats remain part of the reported evaluation, and their leading alternatives are shown to the user."
         }
       ]
     },
@@ -108,7 +109,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The active model achieves 98.90% validation accuracy and 0.9413 validation macro F1. On the existing test benchmark it achieves 98.79% accuracy, macro precision 0.9435, macro recall 0.9200, and macro F1 0.9312. Table II compares completed deep-learning runs on the same supplied test rows. Compared with the original CNN, accuracy increases by 2.88 percentage points and macro F1 by 0.1088. The tuned compact ResNet also improves on the original, while the final SE configuration gives the strongest scores among these reported runs."
+          "text": "The selected model reaches 98.90% accuracy and 0.9413 macro F1 on validation data. On the existing test benchmark, accuracy is 98.79%, macro precision is 0.9435, macro recall is 0.9200, and macro F1 is 0.9312. Table II compares the completed deep-learning runs on the same 21,892 test beats. The original CNN achieved 95.91% accuracy and 0.8223 macro F1, so the final configuration improves these measures by 2.88 percentage points and 0.1088 respectively. The tuned compact ResNet also improves on the original, with the final SE configuration giving the best results of the three."
         },
         {
           "type": "table",
@@ -116,7 +117,7 @@
         },
         {
           "type": "p",
-          "text": "Table III and Fig. 3 expose remaining errors. N, V, and Q achieve F1 values above 0.96, while S and F remain harder at 0.8612 and 0.8411. Only 162 F examples occur in the test partition. High aggregate accuracy therefore does not imply equally reliable performance for every category. A built-in S example remains ambiguous: calibrated scores are approximately S 43.6% and V 39.7%, and the app correctly marks it for review."
+          "text": "The class-level results show where work is still needed. N, V, and Q have F1 scores above 0.96, while S and F reach 0.8612 and 0.8411. F has only 162 test examples. Table III and Fig. 3 make these differences easier to inspect than accuracy alone. A built-in S example also illustrates the uncertainty: its calibrated scores are S 43.6% and V 39.7%. The app flags this example for review because the model has not separated the alternatives clearly."
         },
         {
           "type": "table",
@@ -128,7 +129,7 @@
         },
         {
           "type": "p",
-          "text": "The numbers are measurements of this prepared-signal benchmark, not clinical diagnostic accuracy. The project uses a single training seed, repeated development on the same validation fold, and a previously inspected test set. No confidence interval over training seeds, patient-separated result, or independently labeled image accuracy is claimed."
+          "text": "These results describe performance on prepared heartbeat signals under the project\u2019s existing split. They come from one training seed and repeated development on the same validation data. The test set was inspected earlier, and no patient-separated result or variation across multiple seeds is available. The numbers should therefore be read as a project benchmark rather than evidence of clinical performance or accuracy on new patient photographs."
         }
       ]
     },
@@ -137,15 +138,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Pulse Studio is a local Streamlit application with custom HTML/CSS panels and an interactive JavaScript waveform viewer. It accepts prepared CSVs, ECG images, and bundled demonstrations. Both input paths use the same checkpoint. Outputs include all five scores, review status, and downloadable predictions with model identity. Checkpoint metadata, class order, input contract, and saved evidence hashes are checked before inference and performance display."
+          "text": "Pulse Studio lets the user upload a CSV signal or an ECG image, view the waveform, inspect all five category scores, and download the results. The interface uses Streamlit with HTML/CSS panels and a JavaScript waveform viewer. Both input routes use the same saved classifier. The application checks the checkpoint\u2019s class order and input settings before prediction, and checks the matching saved evidence before displaying model performance. Exported results include the model identity and review status."
         },
         {
           "type": "p",
-          "text": "The experimental image path aligns the image, selects a trace geometrically, estimates the paper scale, resamples to 125 Hz, detects prominent upright peaks, and forms R-peak-led windows using 1.2 times median R-R before padding to 187 samples. Raster-gap repair is limited to two horizontal pixels; wider missing segments and competing long traces remain rejection cases. The peak detector is a heuristic, not a validated clinical QRS detector. Perspective correction, reliable lead identification, and complete twelve-lead diagnosis are outside the current implementation."
+          "text": "Image input adds a signal-extraction step before classification. The converter aligns the image, selects a trace, estimates the paper scale, and resamples the waveform to 125 Hz. It detects prominent upright peaks, forms windows of 1.2 times the median R-R interval, and pads complete windows to 187 values. It can join horizontal raster gaps of up to two pixels, but rejects larger missing segments or competing long traces. This is a limited peak-detection method. It does not reliably identify the lead, correct perspective, or interpret a full twelve-lead ECG."
         },
         {
           "type": "p",
-          "text": "The original examples 01\u201306 are plots of supplied test waveforms; the first five were originally selected for successful CNN predictions and cannot estimate accuracy. Examples 07\u201310 add independently downloaded ECG image files. All four are published in the PhysioNet eye-tracking dataset [7]. Original bytes, source links, licence terms, crop coordinates, photometric changes, and file hashes are retained. Preparation uses source pixels and geometric choices, not the classifier output; no waveform is generated to force a target category."
+          "text": "The sample folder contains two different kinds of examples. Files 01\u201306 are plots of supplied test waveforms; the first five were originally chosen because the CNN classified them correctly. They demonstrate the interface rather than measure accuracy. Files 07\u201310 are crops of published ECG images from the PhysioNet eye-tracking dataset [7]. Their original files, licences, source links, crop coordinates, image adjustments, and hashes are retained. Preparation uses the source pixels and the visible trace, without choosing a crop to obtain a desired model prediction."
         },
         {
           "type": "table",
@@ -153,7 +154,7 @@
         },
         {
           "type": "p",
-          "text": "The four prepared images yield 4/4 successful conversions and 34 extracted windows; 10 windows trigger the review rule. These counts assess software extraction on crop-assisted examples. Published recording conditions are not beat-by-beat reference annotations, so no external accuracy, precision, recall, or F1 is computed. Left bundle branch block and atrial flutter are recording descriptions and must not be equated automatically with a single five-class label. In particular, atrial flutter is not the same task as detecting isolated supraventricular ectopic beats. Any mismatch or uncertain output is retained in the saved results. The source-described ventricular-paced example produces two N outputs without review flags, illustrating that confidence rules do not reliably detect image-domain failure and that the application must not substitute for full ECG interpretation."
+          "text": "The four published images produced 4 successful conversions and 34 heartbeat windows. 10 windows were flagged for review. Table IV includes the actual outputs, including the source described as ventricular-paced, which received two N predictions without review flags. This shows why a confident image-derived output still needs caution. The source descriptions refer to recording conditions and do not provide a reference label for every extracted beat. For example, atrial flutter is not the same task as identifying isolated supraventricular ectopic beats. Image accuracy, precision, recall, and F1 are therefore not calculated from these four files."
         }
       ]
     },
@@ -162,11 +163,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The strongest next evaluation requires recordings with subject identifiers and fixed patient-separated training, validation, and external test groups. Multiple seeds, confidence intervals, prespecified hyperparameter comparisons, and targeted analysis of S/F errors would better establish stability. The existing raw-recording preparation code has not produced a completed real-data experiment and is not used to claim patient independence."
+          "text": "The next model evaluation should use recordings with patient identifiers, with different patients assigned to training, validation, and testing. Repeating the experiment with several seeds would show how stable the improvement is. A controlled comparison that changes one component at a time would also help separate the effects of attention, pooling, and training settings. The existing raw-recording preparation code has not yet produced a completed real-data experiment, so it does not supply a patient-separated result for this report."
         },
         {
           "type": "p",
-          "text": "Image testing should expand to independently annotated beat locations and categories with paired digital signals, including scans, phone photographs, noise, and perspective distortion. Separate digitization and classification measurements are necessary. The four internet images are a useful challenge to the pipeline but too few and insufficiently annotated for a medical performance claim. Calibration and review thresholds also need independent image-domain validation. The system remains an educational research prototype."
+          "text": "Image testing needs a larger set with independently marked beat locations, category labels, and preferably matching digital signals. That would allow extraction errors and classification errors to be measured separately. Scans, phone photographs, blur, noise, and perspective changes should all be represented. The four published images are useful early checks, but they are not enough to establish image performance. Calibration and review rules also need testing on that image population. Until then, the application remains an educational research prototype."
         }
       ]
     },
@@ -175,7 +176,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A residual heartbeat classifier with SE channel attention improves the existing prepared-signal benchmark to 98.79% accuracy and 0.9312 macro F1. Temperature scaling improves score reliability while preserving class predictions. The application integrates both CSV and experimental image inputs, explicit uncertainty reporting, and reproducible evidence. External source images broaden the demonstration while making the remaining gap between prepared-waveform evaluation and real-image validation explicit."
+          "text": "The project improves the existing prepared-heartbeat benchmark to 98.79% accuracy and 0.9312 macro F1 using a one-dimensional residual network with SE attention. Temperature scaling improves score reliability while keeping the predicted classes unchanged. The application connects these results to a usable CSV and image workflow, with saved experiment details and visible uncertainty. Tests on published ECG images expose the remaining gap: strong results on prepared signals do not establish reliable performance on photographed ECGs. Patient-separated testing and independently labeled image evaluation are the next priorities."
         }
       ]
     }
