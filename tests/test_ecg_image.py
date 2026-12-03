@@ -35,6 +35,31 @@ def paper_fixture():
     return image, signal
 
 
+def overlapping_page_fixture():
+    strip, _ = paper_fixture()
+    page = Image.new('RGB', (2400, 1000), 'white')
+    draw = ImageDraw.Draw(page)
+    xs = np.arange(40, 2350)
+    for sign in (-1, 1):
+        draw.line([(int(x), int(180 + sign * 70 * np.sin(x / 60))) for x in xs],
+                  fill='black', width=3)
+    page.paste(strip, (70, 550))
+    return page.convert('L').convert('RGB')
+
+
+def browser_screenshot_fixture():
+    strip, _ = paper_fixture()
+    page = Image.new('RGB', (3000, 2000), '#f4f4f4')
+    draw = ImageDraw.Draw(page)
+    draw.rectangle((0, 0, 2999, 180), fill='#202124')
+    draw.rectangle((0, 181, 2999, 300), fill='#00bfa5')
+    draw.rectangle((2350, 480, 2890, 1850), fill='#ffe923')
+    draw.text((250, 450), 'Example page title and diagnosis text', fill='black')
+    draw.text((2400, 600), 'ADVERTISEMENT', fill='black')
+    page.paste(strip, (250, 750))
+    return page
+
+
 class ECGImageTests(unittest.TestCase):
     def test_reconstruct_prepared_waveform_on_red_grid(self):
         t = np.linspace(0, 1, 187)
@@ -175,9 +200,18 @@ class ECGImageTests(unittest.TestCase):
         image.paste(strip, (50, 550))
         ImageDraw.Draw(image).text((100, 400), 'ECG example header', fill='black')
         result = convert_ecg_image(image, paper_speed=25)
-        self.assertGreater(result.bounds[1], 500)
+        self.assertTrue(any('paper region located automatically' in n for n in result.notices))
         self.assertAlmostEqual(result.paper.rr_seconds, 0.8, delta=0.025)
-        self.assertTrue(any('Several traces' in n for n in result.notices))
+
+    def test_browser_screenshot_automatically_excludes_chrome_and_advert(self):
+        page = browser_screenshot_fixture()
+        result = convert_ecg_image(page)
+        self.assertLess(result.image.width, page.width)
+        self.assertLess(result.image.height, 400)
+        self.assertAlmostEqual(result.grid_pixels, 100, delta=2)
+        self.assertAlmostEqual(result.paper.rr_seconds, .8, delta=.025)
+        self.assertEqual(result.beats.shape, (4, 187))
+        self.assertTrue(any('surrounding page content was excluded' in n for n in result.notices))
 
     def test_automatic_grid_does_not_guess_from_uniform_or_missing_grid(self):
         for uniform in (False, True):
@@ -203,6 +237,40 @@ class ECGImageTests(unittest.TestCase):
         ImageDraw.Draw(image).line((10, 150, 1180, 150), fill='black', width=3)
         with self.assertRaises(ECGImageError):
             convert_ecg_image(image)
+
+    def test_grey_grid_jpeg_is_calibrated_automatically(self):
+        image, _ = paper_fixture()
+        image = image.convert('L').convert('RGB')
+        content = io.BytesIO()
+        image.save(content, format='JPEG', quality=90)
+        result = convert_ecg_image(read_ecg_image(content.getvalue()))
+        self.assertAlmostEqual(result.grid_pixels, 100, delta=2)
+        self.assertAlmostEqual(result.paper.rr_seconds, .8, delta=.025)
+        self.assertEqual(result.beats.shape, (4, 187))
+
+    def test_shorter_clear_trace_survives_longer_overlapping_traces(self):
+        # Two connected, crossing traces form a longer but ambiguous component.
+        result = convert_ecg_image(overlapping_page_fixture())
+        self.assertGreater(result.bounds[1], 500)
+        self.assertAlmostEqual(result.paper.rr_seconds, .8, delta=.025)
+        self.assertEqual(result.beats.shape, (4, 187))
+
+    def test_dark_grey_grid_triggers_automatic_contrast_adjustment(self):
+        image, _ = paper_fixture()
+        pixels = np.asarray(image.convert('L')).copy()
+        pixels[(pixels > 0) & (pixels < 200)] = 125
+        image = Image.fromarray(pixels).convert('RGB')
+        result = convert_ecg_image(image)
+        self.assertAlmostEqual(result.paper.rr_seconds, .8, delta=.025)
+        self.assertTrue(any('contrast adjusted automatically' in n for n in result.notices))
+
+    def test_grey_uniform_grid_is_not_treated_as_known_five_mm_boxes(self):
+        image = Image.new('RGB', (1200, 300), 'white')
+        draw = ImageDraw.Draw(image)
+        for x in range(10, 1200, 20):
+            draw.line((x, 0, x, 299), fill=(190, 190, 190))
+        with self.assertRaises(ECGImageError):
+            detect_large_grid_box(image)
 
 
 if __name__ == '__main__':

@@ -29,6 +29,7 @@ class AppTests(unittest.TestCase):
 
     def start_app(self):
         app = AppTest.from_file(str(ROOT / 'app.py')).run(timeout=30)
+        app.get_by_key('heartbeat_source').set_value('Upload my heartbeat').run(timeout=30)
         self.assertFalse(app.exception)
         return app
 
@@ -38,7 +39,7 @@ class AppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         return app
 
-    def test_upload_is_default_and_requires_input(self):
+    def test_csv_upload_requires_input(self):
         app = self.start_app()
         self.assertEqual(app.get_by_key('heartbeat_source').value, 'Upload my heartbeat')
         self.assertEqual(len(app.file_uploader), 1)

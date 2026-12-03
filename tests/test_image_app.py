@@ -8,7 +8,8 @@ import numpy as np
 
 from ecg_image import convert_ecg_image, read_ecg_image
 from ecg_pipeline import APP_MODEL_PATH, ROOT, load_checkpoint, predict_cnn
-from tests.test_ecg_image import draw_waveform, paper_fixture
+from tests.test_ecg_image import (draw_waveform, paper_fixture, overlapping_page_fixture,
+                                 browser_screenshot_fixture)
 
 
 @unittest.skipUnless(APP_MODEL_PATH.is_file(), 'Requires the active trained ResNet.')
@@ -21,9 +22,18 @@ class ImageAppTests(unittest.TestCase):
 
     def start_app(self):
         app = AppTest.from_file(str(ROOT / 'app.py')).run(timeout=30)
-        app.get_by_key('heartbeat_source').set_value('Upload ECG image').run(timeout=30)
+        self.assertEqual(app.get_by_key('heartbeat_source').value, 'Upload ECG image')
         self.assertFalse(app.exception)
         return app
+
+    def test_photo_is_default_and_does_not_predict_without_input(self):
+        app = self.start_app()
+        self.assertEqual(app.file_uploader[0].key, 'ecg_image_file')
+        self.assertTrue(app.button(key='classify').disabled)
+        self.assertIsNone(app.session_state['heartbeat_prediction'])
+        self.assertFalse(app.metric)
+        self.assertTrue(any('converted and classified automatically' in element.value
+                            for element in app.markdown))
 
     def test_upload_automatically_prepares_rotated_strip_and_classifies_all_beats(self):
         image, _ = paper_fixture()
@@ -41,6 +51,8 @@ class ImageAppTests(unittest.TestCase):
         self.assertEqual(len(app.slider), 1)  # Only optional ink threshold; no rotation/crop sliders.
         self.assertEqual(len(app.session_state['heartbeat_prediction']['probabilities']), 4)
         self.assertEqual(len(app.session_state['image_conversion']['result'].beats), 4)
+        self.assertTrue(any('Photo converted automatically: 4 heartbeats' in element.value
+                            for element in app.success))
         saved = app.session_state['heartbeat_prediction']
         expected = predict_cnn(self.model, app.session_state['image_conversion']['result'].beats, 'cpu')
         np.testing.assert_allclose(saved['probabilities'], expected, atol=1e-6)
@@ -67,6 +79,34 @@ class ImageAppTests(unittest.TestCase):
         self.assertEqual(saved['model_architecture'], self.architecture)
         self.assertIn(str(APP_MODEL_PATH.resolve()), saved['key'])
         self.assertEqual(len(app.metric), 1)
+
+    def test_grey_multitrace_page_is_automatically_prepared_and_classified(self):
+        content = io.BytesIO()
+        overlapping_page_fixture().save(content, format='JPEG', quality=90)
+        app = self.start_app()
+        app.file_uploader(key='ecg_image_file').set_value(('page.jpg', content.getvalue(), 'image/jpeg')).run(timeout=30)
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        converted = app.session_state['image_conversion']['result']
+        self.assertGreater(converted.bounds[1], 500)
+        self.assertEqual(converted.beats.shape, (4, 187))
+        self.assertEqual(converted.input_format, 'paper')
+        self.assertFalse(app.checkbox[0].value)  # No manual crop or rotation.
+        expected = predict_cnn(self.model, converted.beats, 'cpu')
+        np.testing.assert_allclose(app.session_state['heartbeat_prediction']['probabilities'], expected, atol=1e-6)
+
+    def test_browser_screenshot_is_automatically_cropped_and_classified(self):
+        content = io.BytesIO()
+        browser_screenshot_fixture().save(content, format='PNG')
+        app = self.start_app()
+        app.file_uploader(key='ecg_image_file').set_value(('screen.png', content.getvalue(), 'image/png')).run(timeout=30)
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        converted = app.session_state['image_conversion']['result']
+        self.assertEqual(converted.beats.shape, (4, 187))
+        self.assertLess(converted.image.height, 400)
+        expected = predict_cnn(self.model, converted.beats, 'cpu')
+        np.testing.assert_allclose(app.session_state['heartbeat_prediction']['probabilities'], expected, atol=1e-6)
 
     def test_external_paper_crops_follow_the_actual_image_path(self):
         sources = ROOT / 'testing samples/teacher demo/external_sources.json'

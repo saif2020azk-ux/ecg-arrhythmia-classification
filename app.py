@@ -56,7 +56,7 @@ st.set_page_config(page_title="Pulse Studio · ECG research", page_icon=":materi
 apply_design()
 brand_header()
 st.title("ECG signal studio")
-st.markdown("A closer look at every heartbeat. Import a signal, explore its shape, and review the model's prediction.")
+st.markdown("Upload an ECG strip photo to extract and classify heartbeats automatically, or import a prepared CSV signal.")
 torch.set_num_threads(2)
 st.session_state.setdefault("heartbeat_prediction", None)
 st.session_state.setdefault("image_conversion", None)
@@ -100,13 +100,14 @@ source_labels = {"Upload my heartbeat": ":material/upload_file: CSV signal",
                  "Upload ECG image": ":material/image: ECG image",
                  "Try a sample": ":material/play_circle: Demo samples"}
 source = st.segmented_control("Heartbeat source", list(source_labels),
-                              format_func=source_labels.get, default="Upload my heartbeat",
+                              format_func=source_labels.get, default="Upload ECG image",
                               required=True, key="heartbeat_source")
 left, right = st.columns([1, 1.6], gap="medium")
 input_panel = left.container(border=True, key="input_panel")
 analysis_panel = right.container(border=True, key="analysis_panel")
 with input_panel:
-    st.subheader("Import a heartbeat", icon=":material/upload:")
+    st.subheader("Import an ECG photo" if source == "Upload ECG image" else "Import a heartbeat",
+                 icon=":material/upload:")
     st.caption("The model is already trained. No category label is needed.")
     if source == "Upload my heartbeat":
         uploaded = st.file_uploader("Upload heartbeat CSV", type=["csv"], max_upload_size=50, key="heartbeat_csv")
@@ -132,6 +133,7 @@ with input_panel:
     elif source == "Upload ECG image":
         st.warning("Experimental image conversion. It has not been validated on patient photos; the CSV accuracy figures do not apply to images.")
         st.write("Upload a clear ECG image. The app will straighten it, select a trace, extract heartbeats, and classify them automatically.")
+        st.caption("Photo → extracted waveform → 187 samples per heartbeat → model predictions. No CSV conversion or classify click is needed.")
         image_file = st.file_uploader("Upload ECG photo or screenshot", type=["png", "jpg", "jpeg"],
                                       max_upload_size=15, key="ecg_image_file")
         if image_file is not None:
@@ -179,7 +181,7 @@ with input_panel:
                     input_format = "prepared"
                 if paper_speed is None and str(tagged_speed) in {"25", "50"}:
                     paper_speed = int(tagged_speed)
-                settings = {"version": 2, "file": file_key, "format": input_format,
+                settings = {"version": 4, "file": file_key, "format": input_format,
                             "manual": manual, "rotation": rotation + tilt, "bounds": bounds,
                             "grid": grid_override, "paper_speed": paper_speed, "ink": ink, "threshold": threshold}
                 conversion_key = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
@@ -199,6 +201,8 @@ with input_panel:
                     raise ECGImageError(converted["error"])
                 result = converted["result"]
                 signals = result.beats
+                st.success(f"Photo converted automatically: {len(signals)} heartbeat{'s' if len(signals) != 1 else ''}, "
+                           "with 187 normalized samples each.")
                 for notice in result.notices:
                     st.warning(notice)
                 if result.input_format == "prepared":
@@ -211,7 +215,7 @@ with input_panel:
                                  "paper_speed_assumed": any("Paper speed assumed" in n for n in result.notices),
                                  "preparation_notices": " | ".join(result.notices)}
                 st.caption("Image preparation is automatic. Inspect the selected trace below; use Advanced image settings if the extraction needs correction.")
-                with st.expander("View selected trace and extraction"):
+                with st.expander("View selected trace and extraction", expanded=True):
                     preview = result.image.copy()
                     ImageDraw.Draw(preview).rectangle(result.bounds, outline=(0, 170, 100), width=4)
                     preview.thumbnail((1000, 500))
@@ -301,8 +305,12 @@ with analysis_panel:
     if signals is None:
         st.info("Your heartbeat will appear here", icon=":material/ecg_heart:")
         empty_waveform()
-        st.markdown("Upload a prepared signal on the left, or switch to **Demo samples**. "
-                    "The preview shows the exact 187 values sent to the model.")
+        if source == "Upload ECG image":
+            st.markdown("Upload an ECG strip photo on the left. Supported images are converted and classified automatically. "
+                        "The preview shows the exact 187 values sent to the model.")
+        else:
+            st.markdown("Upload a prepared signal on the left, or switch to **Demo samples**. "
+                        "The preview shows the exact 187 values sent to the model.")
         st.caption("1. Add an input  →  2. Inspect the waveform  →  3. Review the category scores")
     else:
         st.caption(f"Heartbeat {selected + 1:,} of {len(signals):,} · normalized amplitude · full prepared input")

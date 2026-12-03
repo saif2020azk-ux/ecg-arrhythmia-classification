@@ -1,6 +1,6 @@
 """Experimental ECG digitization with automatic alignment and trace selection.
 
-The longest usable trace is selected geometrically; its lead identity is unknown.
+Usable traces are selected geometrically and checked for timing; lead identity is unknown.
 Perspective distortion and clinical interpretation remain outside this prototype.
 """
 from dataclasses import dataclass
@@ -209,7 +209,46 @@ def paper_strip_to_beats(trace: ExtractedTrace, large_box_pixels: float,
 def _red_grid(image: Image.Image) -> np.ndarray:
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32)
     strength = rgb[:, :, 0] - (rgb[:, :, 1] + rgb[:, :, 2]) / 2
-    return np.where((rgb[:, :, 0] > 100) & (strength > 12), strength, 0)
+    return np.where((rgb[:, :, 0] > 100) & (strength > 12)
+                    & (np.abs(rgb[:, :, 1] - rgb[:, :, 2]) < 60), strength, 0)
+
+
+def _paper_region(image: Image.Image) -> tuple[int, int, int, int] | None:
+    """Locate a connected, periodically gridded red/pink paper region.
+
+    This removes browser chrome and surrounding text without OCR or labels.
+    Grey paper continues through the full-image trace-selection path.
+    """
+    probe = image.copy()
+    probe.thumbnail((1400, 1400), Image.Resampling.LANCZOS)
+    mask = _red_grid(probe) > 0
+    mask = ndimage.binary_closing(mask, structure=np.ones((3, 3)))
+    labels, _ = ndimage.label(mask)
+    regions = ndimage.find_objects(labels)
+    candidates = []
+    for region in regions:
+        if region is None:
+            continue
+        height = region[0].stop - region[0].start
+        width = region[1].stop - region[1].start
+        if width >= max(180, probe.width * .2) and height >= 40:
+            candidates.append((width * height, region))
+    for _, region in sorted(candidates, key=lambda item: item[0], reverse=True)[:5]:
+        # Preserve a small margin so the outermost trace is not clipped.
+        xscale, yscale = image.width / probe.width, image.height / probe.height
+        bounds = (max(0, int((region[1].start - 4) * xscale)),
+                  max(0, int((region[0].start - 4) * yscale)),
+                  min(image.width, int((region[1].stop + 4) * xscale)),
+                  min(image.height, int((region[0].stop + 4) * yscale)))
+        crop = image.crop(bounds)
+        try:
+            detect_large_grid_box(crop)
+        except ECGImageError:
+            continue
+        if crop.width * crop.height < image.width * image.height * .85:
+            return bounds
+        return None
+    return None
 
 
 def _deskew_angle(image: Image.Image) -> float:
@@ -268,15 +307,25 @@ def _trace_regions(image: Image.Image, threshold: int, ink: str):
 
 
 def detect_large_grid_box(image: Image.Image) -> float:
-    """Verify large red boxes using five small intervals between heavier lines.
+    """Verify red or grey boxes using five intervals between heavier lines.
 
     Uniform lines alone do not establish whether a square is 1 mm or 5 mm.
     Nonuniform spacing is rejected instead of silently correcting perspective.
     """
-    projection = _red_grid(image).mean(axis=0)
-    if projection.max(initial=0) < 5:
-        raise ECGImageError("A clear red/pink paper grid could not be detected. Try a sharper image or set the large-box size in Advanced image settings.")
-    peaks, properties = find_peaks(projection, prominence=max(3, float(projection.max()) * 0.15), distance=3)
+    red = _red_grid(image).mean(axis=0)
+    if red.max(initial=0) >= 5:
+        projection = red
+        minimum_prominence = 3
+    else:
+        # A column median suppresses sparse waveform ink while retaining vertical
+        # grey grid lines. Remove slow illumination variation, not individual lines.
+        darkness = 255 - np.asarray(image.convert("L"), dtype=np.float32)
+        projection = np.median(darkness, axis=0)
+        projection -= ndimage.gaussian_filter1d(projection, max(8, image.width / 30))
+        minimum_prominence = 1.5
+        if np.ptp(projection) < 4:
+            raise ECGImageError("A measurable paper grid could not be detected. Use a clearer image with the grid visible.")
+    peaks, properties = find_peaks(projection, prominence=max(minimum_prominence, float(projection.max()) * 0.15), distance=3)
     if len(peaks) < 7:
         raise ECGImageError("Not enough grid lines were found to establish the time scale. Include a wider strip or set the large-box size in Advanced image settings.")
     gaps = np.diff(peaks)
@@ -321,42 +370,73 @@ def convert_ecg_image(image: Image.Image, *, input_format="auto", paper_speed=No
             raise ECGImageError("Supported printed paper speeds are 25 or 50 mm/s.")
 
     original = image.convert("RGB")
+    if automatic and input_format == "paper":
+        region = _paper_region(original)
+        if region is not None:
+            original = original.crop(region)
+            notices.append("ECG paper region located automatically; surrounding page content was excluded.")
     # Limit processing cost while retaining the input's geometry and scale.
+    source_width = original.width
     original.thumbnail((2400, 1800), Image.Resampling.LANCZOS)
-    scale = original.width / image.width
+    scale = original.width / source_width
     if grid_pixels is not None:
         grid_pixels = float(grid_pixels) * scale
     if automatic:
         angle = _deskew_angle(original)
         aligned = original.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor="white") if angle else original
-        orientations = []
-        for turn in (0, 90, 180, 270):
-            candidate_image = aligned.rotate(turn, expand=True) if turn else aligned
-            for candidate_ink in (("Dark / black", "Blue") if ink == "Auto" else (ink,)):
-                regions = _trace_regions(candidate_image, threshold, candidate_ink)
-                for width, polarity, bounds in regions[:6]:
-                    orientations.append((width, polarity, turn, candidate_image, candidate_ink, bounds, len(regions)))
-        if not orientations:
-            raise ECGImageError("No usable ECG trace was found automatically. Try a clearer image or enable manual adjustments in Advanced image settings.")
-        # First choose the longest trace, then resolve upside-down orientation.
-        longest = max(item[0] for item in orientations)
-        orientations = [item for item in orientations if item[0] >= longest * 0.98]
-        orientations.sort(key=lambda item: item[1], reverse=True)
         result = None
         last_error = None
-        for _, _, turn, aligned, candidate_ink, bounds, count in orientations:
-            try:
-                trace = extract_trace(aligned.crop(bounds), threshold=threshold, ink=candidate_ink)
-            except ECGImageError as exc:
-                last_error = exc
+        # Keep shorter candidates: a long connected region can contain several
+        # overlapping leads. Selection never uses classifier scores or labels.
+        for candidate_threshold in dict.fromkeys((threshold, 110, 80, 190)):
+            orientations = []
+            for turn in (0, 90, 180, 270):
+                candidate_image = aligned.rotate(turn, expand=True) if turn else aligned
+                for candidate_ink in (("Dark / black", "Blue") if ink == "Auto" else (ink,)):
+                    regions = _trace_regions(candidate_image, candidate_threshold, candidate_ink)
+                    for width, polarity, candidate_bounds in regions[:16]:
+                        orientations.append((width, polarity, turn, candidate_image,
+                                             candidate_ink, candidate_bounds, len(regions)))
+            if not orientations:
                 continue
-            result = (trace, angle + turn, aligned, bounds, count)
-            break
+            longest = max(item[0] for item in orientations)
+            # Similar lengths are ranked by upright peak geometry; progressively
+            # shorter traces remain available if extraction or timing fails.
+            orientations.sort(key=lambda item: (int((longest - item[0]) / max(1, longest * .02)),
+                                                 -item[1]))
+            for _, _, turn, candidate_image, candidate_ink, candidate_bounds, count in orientations:
+                try:
+                    crop = candidate_image.crop(candidate_bounds)
+                    trace = extract_trace(crop, threshold=candidate_threshold, ink=candidate_ink)
+                    candidate_grid = grid_pixels
+                    paper = None
+                    if input_format == "prepared":
+                        beats = prepared_plot_to_beat(trace)
+                    else:
+                        if candidate_grid is None:
+                            try:
+                                candidate_grid = detect_large_grid_box(crop)
+                            except ECGImageError:
+                                # A tall page can expose the grid more clearly
+                                # than a tight crop dominated by waveform ink.
+                                candidate_grid = detect_large_grid_box(candidate_image)
+                        paper = paper_strip_to_beats(trace, candidate_grid, paper_speed)
+                        beats = paper.beats
+                    result = (trace, angle + turn, candidate_image, candidate_bounds,
+                              count, candidate_grid, paper, beats)
+                    break
+                except ECGImageError as exc:
+                    last_error = exc
+            if result is not None:
+                if candidate_threshold != threshold:
+                    notices.append("Trace contrast adjusted automatically to separate waveform ink from the grid.")
+                break
         if result is None:
-            raise ECGImageError(f"Automatic trace extraction failed. {last_error}")
-        trace, rotation, aligned, bounds, count = result
+            detail = f" {last_error}" if last_error else ""
+            raise ECGImageError("Automatic extraction could not recover a clear, calibrated heartbeat trace." + detail)
+        trace, rotation, aligned, bounds, count, grid_pixels, paper, beats = result
         if count > 1:
-            notices.append("Several traces were found. The longest clear trace was selected automatically; its lead identity is unverified.")
+            notices.append("Several traces were found. A clear trace that passed extraction and timing checks was selected automatically; its lead identity is unverified.")
     else:
         aligned = original
         bounds = (0, 0, aligned.width, aligned.height)
@@ -369,15 +449,19 @@ def convert_ecg_image(image: Image.Image, *, input_format="auto", paper_speed=No
         else:
             trace = extract_trace(aligned, threshold=threshold, ink=ink)
 
-    paper = None
+    if not automatic:
+        paper = None
+        if input_format == "prepared":
+            beats = prepared_plot_to_beat(trace)
+            grid_pixels = None
+            paper_speed = None
+        else:
+            if grid_pixels is None:
+                grid_pixels = detect_large_grid_box(aligned.crop(bounds))
+            paper = paper_strip_to_beats(trace, grid_pixels, paper_speed)
+            beats = paper.beats
     if input_format == "prepared":
-        beats = prepared_plot_to_beat(trace)
         grid_pixels = None
         paper_speed = None
-    else:
-        if grid_pixels is None:
-            grid_pixels = detect_large_grid_box(aligned.crop(bounds))
-        paper = paper_strip_to_beats(trace, grid_pixels, paper_speed)
-        beats = paper.beats
     return ImageConversion(aligned, bounds, rotation, trace, beats, paper, input_format,
                            grid_pixels, paper_speed, tuple(notices))
